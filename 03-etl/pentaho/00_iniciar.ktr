@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+<info><name>00_iniciar</name><parameters><parameter><name>DB_HOST</name><default_value>localhost</default_value><description/></parameter><parameter><name>DB_PORT</name><default_value>5432</default_value><description/></parameter><parameter><name>DB_DW</name><default_value>wellhub_dw</default_value><description/></parameter><parameter><name>DB_USER</name><default_value>etl_pentaho</default_value><description/></parameter><parameter><name>MODO</name><default_value>FULL</default_value><description/></parameter></parameters></info>
+<connection><name>wellhub_dw</name><server>${DB_HOST}</server><type>POSTGRESQL</type><access>Native</access><database>${DB_DW}</database><port>${DB_PORT}</port><username>${DB_USER}</username><password>${DB_PASS}</password></connection>
+<order><hop><from>Ejecutar carga SQL</from><to>Configurar ventana</to><enabled>Y</enabled></hop></order>
+<step><name>Ejecutar carga SQL</name><type>TableInput</type><distribute>Y</distribute><copies>1</copies><connection>wellhub_dw</connection><sql>SELECT etl.iniciar('${MODO}') AS ejecucion_id, etl.limite_checkin('${MODO}') AS limite_checkin</sql><limit>0</limit><execute_each_row>N</execute_each_row><variables_active>Y</variables_active><GUI><xloc>135</xloc><yloc>100</yloc><draw>Y</draw></GUI></step>
+<step><name>Configurar ventana</name><type>SetVariable</type><distribute>Y</distribute><copies>1</copies><fields><field><field_name>limite_checkin</field_name><variable_name>ETL_LIMITE_CHECKIN</variable_name><variable_type>ROOT_JOB</variable_type></field></fields><GUI><xloc>340</xloc><yloc>100</yloc><draw>Y</draw></GUI></step>
+</transformation>
