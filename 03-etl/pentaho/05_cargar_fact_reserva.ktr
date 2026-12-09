@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+<info><name>05_cargar_fact_reserva</name><parameters><parameter><name>DB_HOST</name><default_value>localhost</default_value><description/></parameter><parameter><name>DB_PORT</name><default_value>5432</default_value><description/></parameter><parameter><name>DB_DW</name><default_value>wellhub_dw</default_value><description/></parameter><parameter><name>DB_USER</name><default_value>etl_pentaho</default_value><description/></parameter></parameters></info>
+<connection><name>wellhub_dw</name><server>${DB_HOST}</server><type>POSTGRESQL</type><access>Native</access><database>${DB_DW}</database><port>${DB_PORT}</port><username>${DB_USER}</username><password>${DB_PASS}</password></connection>
+<order/>
+<step><name>Ejecutar carga SQL</name><type>TableInput</type><distribute>Y</distribute><copies>1</copies><connection>wellhub_dw</connection><sql>SELECT etl.cargar_fact_reserva() AS filas_modificadas</sql><limit>0</limit><execute_each_row>N</execute_each_row><variables_active>Y</variables_active><GUI><xloc>135</xloc><yloc>100</yloc><draw>Y</draw></GUI></step>
+</transformation>
