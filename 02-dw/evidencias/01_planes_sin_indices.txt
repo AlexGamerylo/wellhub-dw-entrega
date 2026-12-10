@@ -1,0 +1,222 @@
+﻿========================================================================
+Q1: Check-ins por mes (primer trimestre 2026, con ROLLUP por trimestre)
+========================================================================
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=32378.44..32379.04 rows=237 width=66) (actual time=134.684..134.686 rows=6 loops=1)
+   Sort Key: t.anio, t.nombre_trimestre, t.anio_mes
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=3146 read=10210
+   ->  MixedAggregate  (cost=50.90..32369.10 rows=237 width=66) (actual time=134.627..134.631 rows=6 loops=1)
+         Hash Key: t.anio, t.nombre_trimestre, t.anio_mes
+         Hash Key: t.anio, t.nombre_trimestre
+         Hash Key: t.anio
+         Group Key: ()
+         Batches: 1  Memory Usage: 56kB
+         Buffers: shared hit=3140 read=10210
+         ->  Hash Join  (cost=50.90..28602.87 rows=83628 width=26) (actual time=48.397..95.238 rows=84508 loops=1)
+               Hash Cond: (f.tiempo_key = t.tiempo_key)
+               Buffers: shared hit=3140 read=10210
+               ->  Seq Scan on fact_checkin f  (cost=0.00..28331.82 rows=83628 width=12) (actual time=48.026..78.056 rows=84508 loops=1)
+                     Filter: ((tiempo_key >= 20260101) AND (tiempo_key <= 20260331))
+                     Rows Removed by Filter: 915492
+                     Buffers: shared hit=3122 read=10210
+               ->  Hash  (cost=32.62..32.62 rows=1462 width=22) (actual time=0.350..0.351 rows=1462 loops=1)
+                     Buckets: 2048  Batches: 1  Memory Usage: 96kB
+                     Buffers: shared hit=18
+                     ->  Seq Scan on dim_tiempo t  (cost=0.00..32.62 rows=1462 width=22) (actual time=0.015..0.216 rows=1462 loops=1)
+                           Buffers: shared hit=18
+ Planning:
+   Buffers: shared hit=252 read=13
+ Planning Time: 5.652 ms
+ Execution Time: 134.804 ms
+(27 rows)
+
+
+========================================================================
+Q2: Top 10 empresas por check-ins aprobados en junio 2026
+========================================================================
+                                                                               QUERY PLAN                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=20832.22..20832.25 rows=10 width=89) (actual time=60.890..64.685 rows=10 loops=1)
+   Buffers: shared hit=3213 read=10178
+   ->  Sort  (cost=20832.22..20832.73 rows=201 width=89) (actual time=60.890..64.683 rows=10 loops=1)
+         Sort Key: (sum(f.es_aprobado)) DESC
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=3213 read=10178
+         ->  Finalize GroupAggregate  (cost=20771.43..20827.88 rows=201 width=89) (actual time=60.372..64.631 rows=200 loops=1)
+               Group Key: e.nombre_comercial, e.pais, e.rango_tamano
+               Buffers: shared hit=3210 read=10178
+               ->  Gather Merge  (cost=20771.43..20818.33 rows=402 width=89) (actual time=60.364..64.389 rows=600 loops=1)
+                     Workers Planned: 2
+                     Workers Launched: 2
+                     Buffers: shared hit=3210 read=10178
+                     ->  Sort  (cost=19771.41..19771.91 rows=201 width=89) (actual time=30.897..30.906 rows=200 loops=3)
+                           Sort Key: e.nombre_comercial, e.pais, e.rango_tamano
+                           Sort Method: quicksort  Memory: 54kB
+                           Buffers: shared hit=3210 read=10178
+                           Worker 0:  Sort Method: quicksort  Memory: 54kB
+                           Worker 1:  Sort Method: quicksort  Memory: 54kB
+                           ->  Partial HashAggregate  (cost=19761.20..19763.72 rows=201 width=89) (actual time=30.243..30.285 rows=200 loops=3)
+                                 Group Key: e.nombre_comercial, e.pais, e.rango_tamano
+                                 Batches: 1  Memory Usage: 160kB
+                                 Buffers: shared hit=3194 read=10178
+                                 Worker 0:  Batches: 1  Memory Usage: 160kB
+                                 Worker 1:  Batches: 1  Memory Usage: 160kB
+                                 ->  Hash Join  (cost=8.52..19616.33 rows=9658 width=49) (actual time=21.014..27.634 rows=9390 loops=3)
+                                       Hash Cond: (f.empresa_key = e.empresa_key)
+                                       Buffers: shared hit=3194 read=10178
+                                       ->  Parallel Seq Scan on fact_checkin f  (cost=0.00..19581.92 rows=9658 width=12) (actual time=20.584..25.422 rows=9390 loops=3)
+                                             Filter: ((tiempo_key >= 20260601) AND (tiempo_key <= 20260630))
+                                             Rows Removed by Filter: 323944
+                                             Buffers: shared hit=3154 read=10178
+                                       ->  Hash  (cost=6.01..6.01 rows=201 width=45) (actual time=0.384..0.385 rows=201 loops=3)
+                                             Buckets: 1024  Batches: 1  Memory Usage: 24kB
+                                             Buffers: shared hit=12
+                                             ->  Seq Scan on dim_empresa e  (cost=0.00..6.01 rows=201 width=45) (actual time=0.332..0.355 rows=201 loops=3)
+                                                   Buffers: shared hit=12
+ Planning:
+   Buffers: shared hit=91 read=3
+ Planning Time: 1.784 ms
+ Execution Time: 64.781 ms
+(41 rows)
+
+
+========================================================================
+Q3: Pagos a partners en Guayaquil (segundo trimestre 2026)
+========================================================================
+                                                                                QUERY PLAN                                                                                
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=20783.57..20783.61 rows=15 width=70) (actual time=147.035..149.590 rows=15 loops=1)
+   Buffers: shared hit=3339 read=10082
+   ->  Sort  (cost=20783.57..20783.87 rows=119 width=70) (actual time=147.034..149.588 rows=15 loops=1)
+         Sort Key: (sum(f.importe_partner_usd)) DESC
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=3339 read=10082
+         ->  Finalize GroupAggregate  (cost=20748.42..20780.65 rows=119 width=70) (actual time=146.782..149.535 rows=133 loops=1)
+               Group Key: s.tipo_partner, s.nombre_partner
+               Buffers: shared hit=3336 read=10082
+               ->  Gather Merge  (cost=20748.42..20776.19 rows=238 width=70) (actual time=146.766..149.426 rows=266 loops=1)
+                     Workers Planned: 2
+                     Workers Launched: 2
+                     Buffers: shared hit=3336 read=10082
+                     ->  Sort  (cost=19748.39..19748.69 rows=119 width=70) (actual time=26.966..26.973 rows=89 loops=3)
+                           Sort Key: s.tipo_partner, s.nombre_partner
+                           Sort Method: quicksort  Memory: 42kB
+                           Buffers: shared hit=3336 read=10082
+                           Worker 0:  Sort Method: quicksort  Memory: 25kB
+                           Worker 1:  Sort Method: quicksort  Memory: 42kB
+                           ->  Partial HashAggregate  (cost=19742.80..19744.29 rows=119 width=70) (actual time=26.751..26.770 rows=89 loops=3)
+                                 Group Key: s.tipo_partner, s.nombre_partner
+                                 Batches: 1  Memory Usage: 96kB
+                                 Buffers: shared hit=3320 read=10082
+                                 Worker 0:  Batches: 1  Memory Usage: 40kB
+                                 Worker 1:  Batches: 1  Memory Usage: 96kB
+                                 ->  Hash Join  (cost=44.68..19708.41 rows=3439 width=36) (actual time=17.878..26.026 rows=3118 loops=3)
+                                       Hash Cond: (f.sede_key = s.sede_key)
+                                       Buffers: shared hit=3320 read=10082
+                                       ->  Parallel Seq Scan on fact_checkin f  (cost=0.00..19581.92 rows=31057 width=10) (actual time=17.623..23.653 rows=28482 loops=3)
+                                             Filter: ((tiempo_key >= 20260401) AND (tiempo_key <= 20260630))
+                                             Rows Removed by Filter: 304851
+                                             Buffers: shared hit=3250 read=10082
+                                       ->  Hash  (cost=43.01..43.01 rows=133 width=34) (actual time=0.348..0.348 rows=133 loops=2)
+                                             Buckets: 1024  Batches: 1  Memory Usage: 18kB
+                                             Buffers: shared hit=56
+                                             ->  Seq Scan on dim_sede s  (cost=0.00..43.01 rows=133 width=34) (actual time=0.191..0.327 rows=133 loops=2)
+                                                   Filter: ((ciudad)::text = 'Guayaquil'::text)
+                                                   Rows Removed by Filter: 1068
+                                                   Buffers: shared hit=56
+ Planning:
+   Buffers: shared hit=70
+ Planning Time: 1.350 ms
+ Execution Time: 149.674 ms
+(43 rows)
+
+
+========================================================================
+Q4: Ocupacion y cancelacion de clases de Spinning (primer trimestre 2026)
+========================================================================
+                                                                    QUERY PLAN                                                                     
+---------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=4386.51..4386.54 rows=10 width=116) (actual time=14.269..14.271 rows=9 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=2029
+   ->  GroupAggregate  (cost=4374.31..4386.35 rows=10 width=116) (actual time=14.147..14.261 rows=9 loops=1)
+         Group Key: a.categoria, s.ciudad
+         Buffers: shared hit=2029
+         ->  Sort  (cost=4374.31..4375.79 rows=592 width=42) (actual time=14.112..14.133 rows=618 loops=1)
+               Sort Key: a.categoria, s.ciudad
+               Sort Method: quicksort  Memory: 60kB
+               Buffers: shared hit=2029
+               ->  Hash Join  (cost=56.30..4347.05 rows=592 width=42) (actual time=8.228..13.815 rows=618 loops=1)
+                     Hash Cond: (f.sede_key = s.sede_key)
+                     Buffers: shared hit=2029
+                     ->  Hash Join  (cost=1.27..4290.47 rows=592 width=38) (actual time=7.993..13.452 rows=618 loops=1)
+                           Hash Cond: (f.actividad_key = a.actividad_key)
+                           Buffers: shared hit=2001
+                           ->  Seq Scan on fact_reserva f  (cost=0.00..4250.00 rows=12423 width=22) (actual time=7.969..12.689 rows=12676 loops=1)
+                                 Filter: ((tiempo_key >= 20260101) AND (tiempo_key <= 20260331))
+                                 Rows Removed by Filter: 137324
+                                 Buffers: shared hit=2000
+                           ->  Hash  (cost=1.26..1.26 rows=1 width=24) (actual time=0.012..0.012 rows=1 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=1
+                                 ->  Seq Scan on dim_actividad a  (cost=0.00..1.26 rows=1 width=24) (actual time=0.008..0.009 rows=1 loops=1)
+                                       Filter: ((nombre_actividad)::text = 'Spinning'::text)
+                                       Rows Removed by Filter: 20
+                                       Buffers: shared hit=1
+                     ->  Hash  (cost=40.01..40.01 rows=1201 width=12) (actual time=0.227..0.227 rows=1201 loops=1)
+                           Buckets: 2048  Batches: 1  Memory Usage: 71kB
+                           Buffers: shared hit=28
+                           ->  Seq Scan on dim_sede s  (cost=0.00..40.01 rows=1201 width=12) (actual time=0.006..0.114 rows=1201 loops=1)
+                                 Buffers: shared hit=28
+ Planning:
+   Buffers: shared hit=111 read=2
+ Planning Time: 2.343 ms
+ Execution Time: 14.319 ms
+(37 rows)
+
+
+========================================================================
+Q5: Ingresos por plan en junio 2026 (usuario + subsidio empresa)
+========================================================================
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=12196.54..12198.34 rows=6 width=121) (actual time=44.146..47.687 rows=5 loops=1)
+   Group Key: p.nivel, p.nombre
+   Buffers: shared hit=7372
+   ->  Gather Merge  (cost=12196.54..12197.94 rows=12 width=121) (actual time=44.133..47.667 rows=10 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=7372
+         ->  Sort  (cost=11196.51..11196.53 rows=6 width=121) (actual time=16.311..16.313 rows=3 loops=3)
+               Sort Key: p.nivel, p.nombre
+               Sort Method: quicksort  Memory: 26kB
+               Buffers: shared hit=7372
+               Worker 0:  Sort Method: quicksort  Memory: 26kB
+               Worker 1:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate  (cost=11196.33..11196.43 rows=6 width=121) (actual time=16.286..16.288 rows=3 loops=3)
+                     Group Key: p.nivel, p.nombre
+                     Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=7342
+                     Worker 0:  Batches: 1  Memory Usage: 24kB
+                     Worker 1:  Batches: 1  Memory Usage: 24kB
+                     ->  Hash Join  (cost=1.14..11101.43 rows=5423 width=29) (actual time=11.767..15.032 rows=5634 loops=3)
+                           Hash Cond: (f.plan_key = p.plan_key)
+                           Buffers: shared hit=7342
+                           ->  Parallel Seq Scan on fact_cobro f  (cost=0.00..11076.00 rows=5423 width=24) (actual time=11.639..13.916 rows=5634 loops=3)
+                                 Filter: ((tiempo_key >= 20260601) AND (tiempo_key <= 20260630))
+                                 Rows Removed by Filter: 194366
+                                 Buffers: shared hit=7326
+                           ->  Hash  (cost=1.06..1.06 rows=6 width=13) (actual time=0.171..0.172 rows=6 loops=2)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=2
+                                 ->  Seq Scan on dim_plan p  (cost=0.00..1.06 rows=6 width=13) (actual time=0.164..0.165 rows=6 loops=2)
+                                       Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=89 read=4
+ Planning Time: 1.999 ms
+ Execution Time: 47.738 ms
+(35 rows)
+

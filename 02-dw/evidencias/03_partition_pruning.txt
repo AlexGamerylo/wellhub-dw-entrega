@@ -1,0 +1,54 @@
+BEGIN
+SELECT 1000000
+DROP TABLE
+CREATE TABLE
+COMMENT
+DO
+CREATE TABLE
+INSERT 0 1000000
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+DO
+COMMIT
+ANALYZE
+ total_particiones 
+-------------------
+                49
+(1 row)
+
+                                                                    QUERY PLAN                                                                     
+---------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1171.10..1171.13 rows=10 width=71) (actual time=12.293..12.296 rows=10 loops=1)
+   Buffers: shared hit=383
+   ->  Sort  (cost=1171.10..1171.61 rows=201 width=71) (actual time=12.293..12.294 rows=10 loops=1)
+         Sort Key: (sum(f.es_aprobado)) DESC
+         Sort Method: top-N heapsort  Memory: 26kB
+         Buffers: shared hit=383
+         ->  HashAggregate  (cost=1164.25..1166.76 rows=201 width=71) (actual time=12.222..12.257 rows=200 loops=1)
+               Group Key: e.nombre_comercial
+               Batches: 1  Memory Usage: 160kB
+               Buffers: shared hit=380
+               ->  Hash Join  (cost=8.52..882.56 rows=28169 width=31) (actual time=0.056..7.181 rows=28169 loops=1)
+                     Hash Cond: (f.empresa_key = e.empresa_key)
+                     Buffers: shared hit=380
+                     ->  Seq Scan on fact_checkin_2026_06 f  (cost=0.00..798.53 rows=28169 width=12) (actual time=0.009..3.845 rows=28169 loops=1)
+                           Filter: ((tiempo_key >= 20260601) AND (tiempo_key <= 20260630))
+                           Buffers: shared hit=376
+                     ->  Hash  (cost=6.01..6.01 rows=201 width=27) (actual time=0.037..0.037 rows=201 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 20kB
+                           Buffers: shared hit=4
+                           ->  Seq Scan on dim_empresa e  (cost=0.00..6.01 rows=201 width=27) (actual time=0.005..0.018 rows=201 loops=1)
+                                 Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=566 read=15 dirtied=1
+ Planning Time: 6.073 ms
+ Execution Time: 12.354 ms
+(25 rows)
+
