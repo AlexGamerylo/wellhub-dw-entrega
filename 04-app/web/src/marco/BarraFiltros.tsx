@@ -23,10 +23,16 @@ export function BarraFiltros() {
   const { periodo, valores, cambiar, limpiar, hayFiltros } = useFiltros();
   const { pathname } = useLocation();
   const opciones = useConsulta<Opciones>('/api/opciones');
-  const datos: Opciones =
-    opciones.tipo === 'listo'
-      ? opciones.datos
-      : { paises: [], tiposPartner: [], planes: [], modalidades: [], empresas: [] };
+  // Cada lista por separado: una respuesta guardada en caché de una versión anterior de la API
+  // puede no traer alguna, y la barra debe seguir funcionando.
+  const recibidas: Partial<Opciones> = opciones.tipo === 'listo' ? opciones.datos : {};
+  const datos: Opciones = {
+    paises: recibidas.paises ?? [],
+    tiposPartner: recibidas.tiposPartner ?? [],
+    planes: recibidas.planes ?? [],
+    modalidades: recibidas.modalidades ?? [],
+    empresas: recibidas.empresas ?? [],
+  };
   const motivoPeriodo = TIEMPO_PROPIO[pathname];
   const todos = (lista: Opcion[]) => [{ valor: '', texto: 'Todos' }, ...lista];
 
