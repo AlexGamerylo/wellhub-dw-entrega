@@ -3,6 +3,7 @@ import { avisoSinFiltro, useFiltros } from '../filtros.ts';
 import { fmtNumero, fmtUsd } from '../formato.ts';
 import { BarList } from '../ui/charts/bar-list.tsx';
 import { ChartFrame } from '../ui/charts/chart-frame.tsx';
+import { Cifra } from '../ui/cifra.tsx';
 import { Section } from '../ui/data.tsx';
 import { EstadoCarga } from '../ui/estado-carga.tsx';
 import { Tabla } from '../ui/tabla.tsx';
@@ -184,16 +185,5 @@ function Contenido({
         </p>
       </Section>
     </>
-  );
-}
-
-/** Cifra simple, sin comparación (para conteos que no tienen año anterior en esta pantalla). */
-export function Cifra({ etiqueta, valor, nota }: { etiqueta: string; valor: string; nota?: string }) {
-  return (
-    <div className="grid content-start gap-1 rounded-panel border border-borde bg-superficie px-4 py-3.5">
-      <dt className="text-sm text-secundario">{etiqueta}</dt>
-      <dd className="text-2xl font-bold tracking-tight tabular-nums sm:text-3xl">{valor}</dd>
-      {nota ? <dd className="text-xs text-secundario">{nota}</dd> : null}
-    </div>
   );
 }
