@@ -11,7 +11,7 @@ export interface BarChartItem {
 
 const WIDTH = 480;
 const HEIGHT = 240;
-const LEFT = 44;
+const LEFT = 64; // cabe «$1,5 M» o «30 mil» en el eje
 const RIGHT = 8;
 const TOP = 20;
 const BOTTOM = 28;

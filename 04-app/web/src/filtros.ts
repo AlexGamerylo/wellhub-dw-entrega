@@ -12,7 +12,7 @@ export const PERIODOS = [
 ] as const;
 
 /** Los filtros comunes: su nombre en la dirección y en la API. */
-export const FILTROS = ['pais', 'tipo_partner', 'plan', 'modalidad'] as const;
+export const FILTROS = ['pais', 'tipo_partner', 'plan', 'modalidad', 'empresa'] as const;
 export type NombreFiltro = 'periodo' | (typeof FILTROS)[number];
 
 /** Los filtros comunes viven en la dirección (`?periodo=2025&pais=EC`). */

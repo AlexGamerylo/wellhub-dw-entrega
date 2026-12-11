@@ -10,6 +10,7 @@ type Opciones = {
   tiposPartner: Opcion[];
   planes: Opcion[];
   modalidades: Opcion[];
+  empresas: Opcion[];
 };
 
 /** Pantallas que eligen el tiempo con su propio drill-down: ahí el período no aplica. */
@@ -25,7 +26,7 @@ export function BarraFiltros() {
   const datos: Opciones =
     opciones.tipo === 'listo'
       ? opciones.datos
-      : { paises: [], tiposPartner: [], planes: [], modalidades: [] };
+      : { paises: [], tiposPartner: [], planes: [], modalidades: [], empresas: [] };
   const motivoPeriodo = TIEMPO_PROPIO[pathname];
   const todos = (lista: Opcion[]) => [{ valor: '', texto: 'Todos' }, ...lista];
 
@@ -59,6 +60,13 @@ export function BarraFiltros() {
           valor={valores.modalidad}
           onChange={cambiar}
           opciones={todos(datos.modalidades)}
+        />
+        <Lista
+          nombre="empresa"
+          etiqueta="Empresa"
+          valor={valores.empresa}
+          onChange={cambiar}
+          opciones={[{ valor: '', texto: 'Todas' }, ...datos.empresas]}
         />
         {hayFiltros ? (
           <Button variant="texto" size="s" onClick={limpiar}>

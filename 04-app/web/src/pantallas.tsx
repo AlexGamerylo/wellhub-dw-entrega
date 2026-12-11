@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Pendiente } from './pantallas/Pendiente.tsx';
+import { Empresas } from './pantallas/Empresas.tsx';
 import { Resumen } from './pantallas/Resumen.tsx';
+import { Tendencias } from './pantallas/Tendencias.tsx';
 
 export type Pantalla = {
   ruta: string;
@@ -23,13 +25,13 @@ export const PANTALLAS: Pantalla[] = [
     ruta: 'tendencias',
     nombre: 'Tendencias',
     pregunta: '¿Cuándo se usa el beneficio?',
-    elemento: pendiente(2, 'Check-ins e ingresos con drill-down año → trimestre → mes y el mapa de calor día × hora.'),
+    elemento: <Tendencias />,
   },
   {
     ruta: 'empresas',
     nombre: 'Empresas',
     pregunta: '¿Qué empresas aprovechan el beneficio?',
-    elemento: pendiente(2, 'Top 10 empresas, visitas por usuario activo y uso por modalidad y rango de subsidio.'),
+    elemento: <Empresas />,
   },
   {
     ruta: 'partners',

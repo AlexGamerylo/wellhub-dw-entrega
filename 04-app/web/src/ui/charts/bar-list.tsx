@@ -70,12 +70,18 @@ export function BarList({
   label,
   previousLabel,
   format = (value) => value.toLocaleString('es-EC'),
+  onSelect,
+  selectHint,
   className,
 }: {
   items: readonly BarListItem[];
   label: string;
   previousLabel?: string;
   format?: (value: number) => string;
+  /** Drill-down: cada nombre es un botón que baja un nivel (o filtra por esa fila). */
+  onSelect?: (id: string) => void;
+  /** Lo que hace el botón, para el lector de pantalla («Ver por trimestre»). */
+  selectHint?: string;
   className?: string;
 }) {
   const highest = Math.max(1, ...items.flatMap((item) => [item.value, item.previous ?? 0]));
@@ -90,7 +96,18 @@ export function BarList({
               key={item.id}
               className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 sm:grid-cols-[minmax(8rem,14rem)_minmax(0,1fr)_minmax(5rem,auto)]"
             >
-              <span className="min-w-0 font-semibold break-words">{item.label}</span>
+              {onSelect ? (
+                <button
+                  type="button"
+                  onClick={() => onSelect(item.id)}
+                  className="min-w-0 cursor-pointer justify-self-start text-left font-semibold break-words text-accion underline decoration-enlace-subrayado underline-offset-[0.15em] hover:decoration-current"
+                >
+                  {item.label}
+                  {selectHint ? <span className="sr-only">. {selectHint}</span> : null}
+                </button>
+              ) : (
+                <span className="min-w-0 font-semibold break-words">{item.label}</span>
+              )}
               <span className="col-span-2 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">
                 <ChartBar
                   share={item.value / highest}

@@ -23,7 +23,7 @@ export function Section({
 }) {
   const headingId = id ? `${id}-titulo` : undefined;
   return (
-    <section aria-labelledby={headingId} id={id} className={cn('grid min-w-0 gap-3', className)}>
+    <section aria-labelledby={headingId} id={id} className={cn('grid min-w-0 content-start gap-3', className)}>
       <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
         <div className="grid min-w-0 flex-1 gap-0.5">
           <h2 id={headingId} className="text-lg font-bold">

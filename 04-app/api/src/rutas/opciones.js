@@ -17,5 +17,6 @@ opciones.get('/', async (_req, res) => {
         tiposPartner: de('tipo_partner'),
         planes: de('plan'),
         modalidades: de('modalidad'),
+        empresas: de('empresa'),
     });
 });

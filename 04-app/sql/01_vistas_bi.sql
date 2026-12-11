@@ -133,7 +133,8 @@ SELECT
     f.es_cancelada,
     f.es_utilizada,
     f.horas_anticipacion,
-    f.capacidad_clase
+    f.capacidad_clase,
+    e.empresa_id
 FROM dw.fact_reserva f
 JOIN dw.dim_tiempo t          ON t.tiempo_key = f.tiempo_key
 JOIN dw.dim_sede s            ON s.sede_key = f.sede_key
@@ -159,7 +160,11 @@ WHERE plan_key > 0 AND es_actual
 UNION
 SELECT DISTINCT 'modalidad', modalidad_facturacion, INITCAP(REPLACE(modalidad_facturacion, '_', ' ')), 0
 FROM dw.dim_contrato
-WHERE contrato_key > 0;
+WHERE contrato_key > 0
+UNION
+SELECT 'empresa', empresa_id::text, nombre_comercial, 0
+FROM dw.dim_empresa
+WHERE empresa_key > 0 AND es_actual;
 
 COMMENT ON VIEW bi.vw_opciones_filtro IS 'Valores posibles de los filtros del dashboard';
 

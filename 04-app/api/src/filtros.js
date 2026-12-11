@@ -7,6 +7,7 @@ const PAIS = /^[A-Z]{2}$/;
 const CODIGO = /^[A-Z_]{2,20}$/;
 const TIPOS_PARTNER = new Set(['GIMNASIO', 'ESTUDIO', 'APP', 'ENTRENADOR', 'OTRO']);
 const MODALIDADES = new Set(['COPAGO', 'SUBSIDIO', 'PAGO_CORPORATIVO']);
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export class FiltroInvalido extends Error {}
 
@@ -44,6 +45,7 @@ export function leerFiltros(query) {
         tipoPartner: opcional(query.tipo_partner, (v) => TIPOS_PARTNER.has(v), 'Tipo de partner desconocido.'),
         plan: opcional(query.plan, (v) => CODIGO.test(v), 'Código de plan no válido.'),
         modalidad: opcional(query.modalidad, (v) => MODALIDADES.has(v), 'Modalidad de facturación desconocida.'),
+        empresa: opcional(query.empresa, (v) => UUID.test(v), 'La empresa va con su identificador (UUID).'),
     };
 }
 
@@ -53,25 +55,19 @@ const NOMBRES = {
     tipoPartner: 'tipo de partner',
     plan: 'plan',
     modalidad: 'modalidad de facturación',
+    empresa: 'empresa',
 };
 
 /** Columnas de cada fuente para cada filtro. Lo que no está aquí no se puede filtrar en ella. */
+const SEDE = { pais: 'pais_codigo', tipoPartner: 'tipo_partner' };
+const SUSCRIPCION = { plan: 'plan_codigo', modalidad: 'modalidad_facturacion' };
 export const COLUMNAS = {
-    checkin: {
-        pais: 'pais_codigo',
-        tipoPartner: 'tipo_partner',
-        plan: 'plan_codigo',
-        modalidad: 'modalidad_facturacion',
-    },
-    mvCheckin: {
-        pais: 'pais_codigo',
-        tipoPartner: 'tipo_partner',
-        plan: 'plan_codigo',
-        modalidad: 'modalidad_facturacion',
-    },
-    mvDiaHora: { pais: 'pais_codigo', tipoPartner: 'tipo_partner' },
-    cobro: { plan: 'plan_codigo', modalidad: 'modalidad_facturacion' },
-    reserva: { pais: 'pais_codigo', tipoPartner: 'tipo_partner' },
+    checkin: { ...SEDE, ...SUSCRIPCION, empresa: 'empresa_id' },
+    cobro: { ...SUSCRIPCION, empresa: 'empresa_id' },
+    reserva: { ...SEDE, empresa: 'empresa_id' },
+    mvCheckin: { ...SEDE, ...SUSCRIPCION },
+    mvCobro: { ...SUSCRIPCION },
+    mvDiaHora: { ...SEDE },
 };
 
 /** Junta los parámetros de una consulta y devuelve su marcador ($1, $2…). */

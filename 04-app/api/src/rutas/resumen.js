@@ -1,12 +1,13 @@
 import { Router } from 'express';
 import { pool } from '../db.js';
 import { COLUMNAS, condiciones, leerFiltros, noAplicados, Parametros } from '../filtros.js';
+import { checkinsMensuales, cobrosMensuales } from '../fuentes.js';
 
 export const resumen = Router();
 
 // El margen compara lo cobrado con lo pagado a los partners. Un cobro no tiene sede, así que
 // los dos lados se filtran solo por plan y modalidad: así se compara lo mismo.
-const SIN_SEDE = ['plan', 'modalidad'];
+const SIN_SEDE = ['plan', 'modalidad', 'empresa'];
 
 /** Cifras de un rango de fechas: visitas, usuarios, rechazo, pagos, ingresos y margen. */
 async function cifras(f, desdeKey, hastaKey) {
@@ -55,6 +56,8 @@ async function meses(f) {
     const mesHasta = p.agregar(f.hasta.slice(0, 7));
     const antDesde = p.agregar(`${Number(f.desde.slice(0, 4)) - 1}${f.desde.slice(4, 7)}`);
     const antHasta = p.agregar(`${Number(f.hasta.slice(0, 4)) - 1}${f.hasta.slice(4, 7)}`);
+    const ci = checkinsMensuales(f);
+    const co = cobrosMensuales(f);
     const sql = `
         WITH meses AS (
             SELECT DISTINCT anio_mes
@@ -63,31 +66,31 @@ async function meses(f) {
         ),
         actual AS (
             SELECT anio_mes, SUM(aprobados) AS checkins
-            FROM bi.mv_checkins_mensuales
+            FROM ${ci.from}
             WHERE anio_mes BETWEEN ${mesDesde} AND ${mesHasta}
-            ${condiciones(f, COLUMNAS.mvCheckin, p)}
+            ${condiciones(f, ci.columnas, p)}
             GROUP BY anio_mes
         ),
         anterior AS (
             SELECT (anio + 1)::text || '-' || LPAD(mes::text, 2, '0') AS anio_mes,
                    SUM(aprobados) AS checkins
-            FROM bi.mv_checkins_mensuales
+            FROM ${ci.from}
             WHERE anio_mes BETWEEN ${antDesde} AND ${antHasta}
-            ${condiciones(f, COLUMNAS.mvCheckin, p)}
+            ${condiciones(f, ci.columnas, p)}
             GROUP BY anio, mes
         ),
         pagos AS (
             SELECT anio_mes, SUM(pagos_partner_usd) AS pagos
-            FROM bi.mv_checkins_mensuales
+            FROM ${ci.from}
             WHERE anio_mes BETWEEN ${mesDesde} AND ${mesHasta}
-            ${condiciones(f, COLUMNAS.mvCheckin, p, { solo: SIN_SEDE })}
+            ${condiciones(f, ci.columnas, p, { solo: SIN_SEDE })}
             GROUP BY anio_mes
         ),
         ingresos AS (
             SELECT anio_mes, SUM(ingreso_total_usd) AS ingresos
-            FROM bi.mv_cobros_mensuales
+            FROM ${co.from}
             WHERE anio_mes BETWEEN ${mesDesde} AND ${mesHasta}
-            ${condiciones(f, COLUMNAS.cobro, p)}
+            ${condiciones(f, co.columnas, p)}
             GROUP BY anio_mes
         )
         SELECT m.anio_mes,
@@ -103,7 +106,7 @@ async function meses(f) {
         ORDER BY m.anio_mes
     `;
     const { rows } = await pool.query(sql, p.valores);
-    return rows;
+    return { filas: rows, agregada: ci.agregada && co.agregada };
 }
 
 resumen.get('/', async (req, res) => {
@@ -116,7 +119,8 @@ resumen.get('/', async (req, res) => {
     res.json({
         actual,
         anterior: anterior.total_checkins > 0 ? anterior : null,
-        meses: serie,
+        meses: serie.filas,
+        fuente: serie.agregada ? 'vistas materializadas' : 'detalle (bi.vw_checkin y bi.vw_cobro)',
         // Filtros activos que no se aplican a los ingresos ni al margen (un cobro no tiene sede)
         sinFiltroEnIngresos: noAplicados(f, COLUMNAS.cobro),
     });
