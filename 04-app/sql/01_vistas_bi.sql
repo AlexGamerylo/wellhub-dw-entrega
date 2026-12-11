@@ -2,6 +2,9 @@
 -- Vistas que aplanan cada hecho con sus dimensiones, para que la API consulte con nombres de
 -- negocio y sin repetir los mismos JOIN en cada endpoint. Una vista no guarda datos: el
 -- optimizador la expande dentro de la consulta y usa los indices de dw.
+-- Los JOIN son LEFT JOIN a la clave primaria de cada dimension: como cada hecho apunta siempre
+-- a una fila (los desconocidos usan la clave -1), el resultado es el mismo que con JOIN, pero
+-- asi el optimizador puede quitar las dimensiones que la consulta no usa (join removal).
 -- Ejecucion: psql -U postgres -d wellhub_dw -v ON_ERROR_STOP=1 -f 04-app/sql/01_vistas_bi.sql
 
 CREATE SCHEMA IF NOT EXISTS bi;
@@ -56,12 +59,12 @@ SELECT
     f.tarifa_aplicada_usd,
     f.importe_partner_usd
 FROM dw.fact_checkin f
-JOIN dw.dim_tiempo t          ON t.tiempo_key = f.tiempo_key
-JOIN dw.dim_sede s            ON s.sede_key = f.sede_key
-JOIN dw.dim_plan p            ON p.plan_key = f.plan_key
-JOIN dw.dim_contrato c        ON c.contrato_key = f.contrato_key
-JOIN dw.dim_empresa e         ON e.empresa_key = f.empresa_key
-JOIN dw.dim_estado_checkin ec ON ec.estado_checkin_key = f.estado_checkin_key;
+LEFT JOIN dw.dim_tiempo t          ON t.tiempo_key = f.tiempo_key
+LEFT JOIN dw.dim_sede s            ON s.sede_key = f.sede_key
+LEFT JOIN dw.dim_plan p            ON p.plan_key = f.plan_key
+LEFT JOIN dw.dim_contrato c        ON c.contrato_key = f.contrato_key
+LEFT JOIN dw.dim_empresa e         ON e.empresa_key = f.empresa_key
+LEFT JOIN dw.dim_estado_checkin ec ON ec.estado_checkin_key = f.estado_checkin_key;
 
 COMMENT ON VIEW bi.vw_checkin IS 'Visitas con sus dimensiones aplanadas (grano: un check-in)';
 
@@ -95,10 +98,10 @@ SELECT
     f.subsidio_empresa_usd,
     f.ingreso_total_usd
 FROM dw.fact_cobro f
-JOIN dw.dim_tiempo t   ON t.tiempo_key = f.tiempo_key
-JOIN dw.dim_plan p     ON p.plan_key = f.plan_key
-JOIN dw.dim_contrato c ON c.contrato_key = f.contrato_key
-JOIN dw.dim_empresa e  ON e.empresa_key = f.empresa_key;
+LEFT JOIN dw.dim_tiempo t   ON t.tiempo_key = f.tiempo_key
+LEFT JOIN dw.dim_plan p     ON p.plan_key = f.plan_key
+LEFT JOIN dw.dim_contrato c ON c.contrato_key = f.contrato_key
+LEFT JOIN dw.dim_empresa e  ON e.empresa_key = f.empresa_key;
 
 COMMENT ON VIEW bi.vw_cobro IS 'Cobros de suscripcion con sus dimensiones (grano: un cobro)';
 
@@ -136,11 +139,11 @@ SELECT
     f.capacidad_clase,
     e.empresa_id
 FROM dw.fact_reserva f
-JOIN dw.dim_tiempo t          ON t.tiempo_key = f.tiempo_key
-JOIN dw.dim_sede s            ON s.sede_key = f.sede_key
-JOIN dw.dim_actividad a       ON a.actividad_key = f.actividad_key
-JOIN dw.dim_estado_reserva er ON er.estado_reserva_key = f.estado_reserva_key
-JOIN dw.dim_empresa e         ON e.empresa_key = f.empresa_key;
+LEFT JOIN dw.dim_tiempo t          ON t.tiempo_key = f.tiempo_key
+LEFT JOIN dw.dim_sede s            ON s.sede_key = f.sede_key
+LEFT JOIN dw.dim_actividad a       ON a.actividad_key = f.actividad_key
+LEFT JOIN dw.dim_estado_reserva er ON er.estado_reserva_key = f.estado_reserva_key
+LEFT JOIN dw.dim_empresa e         ON e.empresa_key = f.empresa_key;
 
 COMMENT ON VIEW bi.vw_reserva IS 'Reservas de clases con sus dimensiones (grano: una reserva)';
 
