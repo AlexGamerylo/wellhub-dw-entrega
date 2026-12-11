@@ -1,116 +1,123 @@
 import { Router } from 'express';
 import { pool } from '../db.js';
-import { leerFiltros } from '../filtros.js';
+import { COLUMNAS, condiciones, leerFiltros, noAplicados, Parametros } from '../filtros.js';
 
 export const resumen = Router();
 
-// Cifras del período. Los filtros de sede ($3 país, $4 tipo de partner) solo se aplican a
-// fact_checkin: fact_cobro no tiene sede. Por eso el margen usa los pagos de todas las sedes.
-const SQL_CIFRAS = `
-    WITH visitas AS (
-        SELECT f.usuario_key, f.es_aprobado, f.importe_partner_usd, e.estado
-        FROM dw.fact_checkin f
-        JOIN dw.dim_sede s           ON s.sede_key = f.sede_key
-        JOIN dw.dim_estado_checkin e ON e.estado_checkin_key = f.estado_checkin_key
-        WHERE f.tiempo_key BETWEEN $1 AND $2
-          AND ($3::text IS NULL OR s.pais_codigo = $3::text)
-          AND ($4::text IS NULL OR s.tipo_partner = $4::text)
-    )
-    SELECT
-        COUNT(*)                                                AS total_checkins,
-        COALESCE(SUM(es_aprobado), 0)                           AS checkins_aprobados,
-        COUNT(DISTINCT usuario_key) FILTER (WHERE es_aprobado = 1) AS usuarios_activos,
-        COUNT(*) FILTER (WHERE estado = 'RECHAZADO')            AS rechazados,
-        COALESCE(SUM(importe_partner_usd), 0)                   AS pagos_partners,
-        (SELECT COALESCE(SUM(ingreso_total_usd), 0)
-         FROM dw.fact_cobro
-         WHERE tiempo_key BETWEEN $1 AND $2 AND es_aprobado = 1) AS ingresos,
-        (SELECT COALESCE(SUM(importe_partner_usd), 0)
-         FROM dw.fact_checkin
-         WHERE tiempo_key BETWEEN $1 AND $2)                    AS pagos_todas_las_sedes
-    FROM visitas
-`;
+// El margen compara lo cobrado con lo pagado a los partners. Un cobro no tiene sede, así que
+// los dos lados se filtran solo por plan y modalidad: así se compara lo mismo.
+const SIN_SEDE = ['plan', 'modalidad'];
 
-// Serie mensual: check-ins del período, los del año anterior alineados al mismo mes,
-// ingresos y pagos a partners (estos dos sin filtros de sede).
-const SQL_MESES = `
-    WITH meses AS (
-        SELECT DISTINCT anio_mes
-        FROM dw.dim_tiempo
-        WHERE tiempo_key BETWEEN $1 AND $2
-    ),
-    actual AS (
-        SELECT t.anio_mes, SUM(f.es_aprobado) AS checkins
-        FROM dw.fact_checkin f
-        JOIN dw.dim_tiempo t ON t.tiempo_key = f.tiempo_key
-        JOIN dw.dim_sede s   ON s.sede_key = f.sede_key
-        WHERE f.tiempo_key BETWEEN $1 AND $2
-          AND ($3::text IS NULL OR s.pais_codigo = $3::text)
-          AND ($4::text IS NULL OR s.tipo_partner = $4::text)
-        GROUP BY t.anio_mes
-    ),
-    anterior AS (
-        SELECT (t.anio + 1)::text || '-' || LPAD(t.mes::text, 2, '0') AS anio_mes,
-               SUM(f.es_aprobado) AS checkins
-        FROM dw.fact_checkin f
-        JOIN dw.dim_tiempo t ON t.tiempo_key = f.tiempo_key
-        JOIN dw.dim_sede s   ON s.sede_key = f.sede_key
-        WHERE f.tiempo_key BETWEEN $5 AND $6
-          AND ($3::text IS NULL OR s.pais_codigo = $3::text)
-          AND ($4::text IS NULL OR s.tipo_partner = $4::text)
-        GROUP BY t.anio, t.mes
-    ),
-    ingresos AS (
-        SELECT t.anio_mes, SUM(c.ingreso_total_usd) AS ingresos
-        FROM dw.fact_cobro c
-        JOIN dw.dim_tiempo t ON t.tiempo_key = c.tiempo_key
-        WHERE c.tiempo_key BETWEEN $1 AND $2 AND c.es_aprobado = 1
-        GROUP BY t.anio_mes
-    ),
-    pagos AS (
-        SELECT t.anio_mes, SUM(f.importe_partner_usd) AS pagos
-        FROM dw.fact_checkin f
-        JOIN dw.dim_tiempo t ON t.tiempo_key = f.tiempo_key
-        WHERE f.tiempo_key BETWEEN $1 AND $2
-        GROUP BY t.anio_mes
-    )
-    SELECT m.anio_mes,
-           COALESCE(a.checkins, 0)  AS checkins,
-           p.checkins               AS checkins_anterior,
-           COALESCE(i.ingresos, 0)  AS ingresos,
-           COALESCE(g.pagos, 0)     AS pagos
-    FROM meses m
-    LEFT JOIN actual a   ON a.anio_mes = m.anio_mes
-    LEFT JOIN anterior p ON p.anio_mes = m.anio_mes
-    LEFT JOIN ingresos i ON i.anio_mes = m.anio_mes
-    LEFT JOIN pagos g    ON g.anio_mes = m.anio_mes
-    ORDER BY m.anio_mes
-`;
-
-function aCifras(fila) {
+/** Cifras de un rango de fechas: visitas, usuarios, rechazo, pagos, ingresos y margen. */
+async function cifras(f, desdeKey, hastaKey) {
+    const p = new Parametros();
+    const desde = p.agregar(desdeKey);
+    const hasta = p.agregar(hastaKey);
+    const sql = `
+        SELECT
+            COUNT(*)                                                   AS total_checkins,
+            COALESCE(SUM(es_aprobado), 0)                              AS checkins_aprobados,
+            COUNT(DISTINCT usuario_key) FILTER (WHERE es_aprobado = 1) AS usuarios_activos,
+            COUNT(*) FILTER (WHERE estado = 'RECHAZADO')               AS rechazados,
+            COALESCE(SUM(importe_partner_usd), 0)                      AS pagos_partners,
+            (SELECT COALESCE(SUM(ingreso_total_usd), 0)
+             FROM bi.vw_cobro
+             WHERE tiempo_key BETWEEN ${desde} AND ${hasta} AND es_aprobado = 1
+             ${condiciones(f, COLUMNAS.cobro, p)})                     AS ingresos,
+            (SELECT COALESCE(SUM(importe_partner_usd), 0)
+             FROM bi.vw_checkin
+             WHERE tiempo_key BETWEEN ${desde} AND ${hasta}
+             ${condiciones(f, COLUMNAS.checkin, p, { solo: SIN_SEDE })}) AS pagos_para_margen
+        FROM bi.vw_checkin
+        WHERE tiempo_key BETWEEN ${desde} AND ${hasta}
+        ${condiciones(f, COLUMNAS.checkin, p)}
+    `;
+    const { rows } = await pool.query(sql, p.valores);
+    const r = rows[0];
     return {
-        checkins_aprobados: fila.checkins_aprobados,
-        usuarios_activos: fila.usuarios_activos,
-        tasa_rechazo: fila.total_checkins > 0 ? fila.rechazados / fila.total_checkins : 0,
-        ingresos: fila.ingresos,
-        pagos_partners: fila.pagos_partners,
-        margen: fila.ingresos - fila.pagos_todas_las_sedes,
+        total_checkins: r.total_checkins,
+        checkins_aprobados: r.checkins_aprobados,
+        usuarios_activos: r.usuarios_activos,
+        tasa_rechazo: r.total_checkins > 0 ? r.rechazados / r.total_checkins : 0,
+        ingresos: r.ingresos,
+        pagos_partners: r.pagos_partners,
+        margen: r.ingresos - r.pagos_para_margen,
     };
+}
+
+/** Serie por mes desde las vistas materializadas (unos miles de filas en vez del millón). */
+async function meses(f) {
+    const p = new Parametros();
+    const desde = p.agregar(f.desdeKey);
+    const hasta = p.agregar(f.hastaKey);
+    // Las vistas materializadas van por mes: '2025-12' a '2026-11' (y el año anterior)
+    const mesDesde = p.agregar(f.desde.slice(0, 7));
+    const mesHasta = p.agregar(f.hasta.slice(0, 7));
+    const antDesde = p.agregar(`${Number(f.desde.slice(0, 4)) - 1}${f.desde.slice(4, 7)}`);
+    const antHasta = p.agregar(`${Number(f.hasta.slice(0, 4)) - 1}${f.hasta.slice(4, 7)}`);
+    const sql = `
+        WITH meses AS (
+            SELECT DISTINCT anio_mes
+            FROM dw.dim_tiempo
+            WHERE tiempo_key BETWEEN ${desde} AND ${hasta}
+        ),
+        actual AS (
+            SELECT anio_mes, SUM(aprobados) AS checkins
+            FROM bi.mv_checkins_mensuales
+            WHERE anio_mes BETWEEN ${mesDesde} AND ${mesHasta}
+            ${condiciones(f, COLUMNAS.mvCheckin, p)}
+            GROUP BY anio_mes
+        ),
+        anterior AS (
+            SELECT (anio + 1)::text || '-' || LPAD(mes::text, 2, '0') AS anio_mes,
+                   SUM(aprobados) AS checkins
+            FROM bi.mv_checkins_mensuales
+            WHERE anio_mes BETWEEN ${antDesde} AND ${antHasta}
+            ${condiciones(f, COLUMNAS.mvCheckin, p)}
+            GROUP BY anio, mes
+        ),
+        pagos AS (
+            SELECT anio_mes, SUM(pagos_partner_usd) AS pagos
+            FROM bi.mv_checkins_mensuales
+            WHERE anio_mes BETWEEN ${mesDesde} AND ${mesHasta}
+            ${condiciones(f, COLUMNAS.mvCheckin, p, { solo: SIN_SEDE })}
+            GROUP BY anio_mes
+        ),
+        ingresos AS (
+            SELECT anio_mes, SUM(ingreso_total_usd) AS ingresos
+            FROM bi.mv_cobros_mensuales
+            WHERE anio_mes BETWEEN ${mesDesde} AND ${mesHasta}
+            ${condiciones(f, COLUMNAS.cobro, p)}
+            GROUP BY anio_mes
+        )
+        SELECT m.anio_mes,
+               COALESCE(a.checkins, 0) AS checkins,
+               n.checkins              AS checkins_anterior,
+               COALESCE(i.ingresos, 0) AS ingresos,
+               COALESCE(g.pagos, 0)    AS pagos
+        FROM meses m
+        LEFT JOIN actual a   ON a.anio_mes = m.anio_mes
+        LEFT JOIN anterior n ON n.anio_mes = m.anio_mes
+        LEFT JOIN ingresos i ON i.anio_mes = m.anio_mes
+        LEFT JOIN pagos g    ON g.anio_mes = m.anio_mes
+        ORDER BY m.anio_mes
+    `;
+    const { rows } = await pool.query(sql, p.valores);
+    return rows;
 }
 
 resumen.get('/', async (req, res) => {
     const f = leerFiltros(req.query);
-    const [actual, anterior, meses] = await Promise.all([
-        pool.query(SQL_CIFRAS, [f.desdeKey, f.hastaKey, f.pais, f.tipoPartner]),
-        pool.query(SQL_CIFRAS, [f.anteriorDesdeKey, f.anteriorHastaKey, f.pais, f.tipoPartner]),
-        pool.query(SQL_MESES, [
-            f.desdeKey, f.hastaKey, f.pais, f.tipoPartner, f.anteriorDesdeKey, f.anteriorHastaKey,
-        ]),
+    const [actual, anterior, serie] = await Promise.all([
+        cifras(f, f.desdeKey, f.hastaKey),
+        cifras(f, f.anteriorDesdeKey, f.anteriorHastaKey),
+        meses(f),
     ]);
-    const filaAnterior = anterior.rows[0];
     res.json({
-        actual: aCifras(actual.rows[0]),
-        anterior: filaAnterior.total_checkins > 0 ? aCifras(filaAnterior) : null,
-        meses: meses.rows,
+        actual,
+        anterior: anterior.total_checkins > 0 ? anterior : null,
+        meses: serie,
+        // Filtros activos que no se aplican a los ingresos ni al margen (un cobro no tiene sede)
+        sinFiltroEnIngresos: noAplicados(f, COLUMNAS.cobro),
     });
 });

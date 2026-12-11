@@ -1,5 +1,5 @@
 import { useConsulta } from '../api.ts';
-import { useFiltros } from '../filtros.ts';
+import { avisoSinFiltro, useFiltros } from '../filtros.ts';
 import { fmtNumero, fmtPorcentaje, fmtPuntos, fmtUsd, fmtUsdCentavos, fmtUsdCorto, mesCorto, mesLargo } from '../formato.ts';
 import { Button } from '../ui/button.tsx';
 import { ChartFrame } from '../ui/charts/chart-frame.tsx';
@@ -39,10 +39,11 @@ type RespuestaResumen = {
   actual: Kpis;
   anterior: Kpis | null;
   meses: Mes[];
+  sinFiltroEnIngresos: string[];
 };
 
 export function Resumen() {
-  const { consulta, hayFiltrosDeSede, limpiar } = useFiltros();
+  const { consulta, limpiar } = useFiltros();
   const resumen = useConsulta<RespuestaResumen>(`/api/resumen?${consulta}`);
 
   return (
@@ -57,10 +58,7 @@ export function Resumen() {
           </Button>
         </div>
       ) : (
-        <Cifras
-          datos={resumen.tipo === 'listo' ? resumen.datos : null}
-          hayFiltrosDeSede={hayFiltrosDeSede}
-        />
+        <Cifras datos={resumen.tipo === 'listo' ? resumen.datos : null} />
       )}
       {resumen.tipo === 'error' ? null : (
       <Graficos
@@ -68,20 +66,13 @@ export function Resumen() {
         datos={resumen.tipo === 'listo' ? resumen.datos : null}
         onRetry={resumen.reintentar}
         onLimpiar={limpiar}
-        hayFiltrosDeSede={hayFiltrosDeSede}
       />
       )}
     </>
   );
 }
 
-function Cifras({
-  datos,
-  hayFiltrosDeSede,
-}: {
-  datos: RespuestaResumen | null;
-  hayFiltrosDeSede: boolean;
-}) {
+function Cifras({ datos }: { datos: RespuestaResumen | null }) {
   if (!datos) {
     return (
       <div role="status" className="grid grid-cols-2 gap-3 lg:grid-cols-3">
@@ -93,7 +84,7 @@ function Cifras({
     );
   }
   const { actual, anterior } = datos;
-  const notaSede = hayFiltrosDeSede ? 'Sin filtro de sede: el cobro no es de una sede.' : undefined;
+  const notaSede = avisoSinFiltro(datos.sinFiltroEnIngresos, 'un cobro no es de una sede.');
   return (
     <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <Metric
@@ -150,13 +141,11 @@ function Graficos({
   datos,
   onRetry,
   onLimpiar,
-  hayFiltrosDeSede,
 }: {
   estado: 'cargando' | 'error' | 'listo';
   datos: RespuestaResumen | null;
   onRetry: () => void;
   onLimpiar: () => void;
-  hayFiltrosDeSede: boolean;
 }) {
   const meses = datos?.meses ?? [];
   const vacio = estado === 'listo' && meses.every((m) => m.checkins === 0);
@@ -171,7 +160,7 @@ function Graficos({
 
   const vacioProps = {
     emptyTitle: 'No hay check-ins con estos filtros',
-    emptyText: 'Prueba con otro período o quita los filtros de sede.',
+    emptyText: 'Prueba con otro período o quita algún filtro.',
     emptyAction: (
       <Button variant="secundario" size="s" onClick={onLimpiar}>
         Quitar filtros
@@ -197,7 +186,7 @@ function Graficos({
               </>
             ) : null
           }
-          source="Fuente: dw.fact_checkin, por fecha local de la sede."
+          source="Fuente: bi.mv_checkins_mensuales (fecha local de la sede)."
           table={
             <Tabla
               caption="Check-ins aprobados por mes"
@@ -249,9 +238,9 @@ function Graficos({
             </>
           }
           source={
-            hayFiltrosDeSede
-              ? 'Fuente: dw.fact_cobro y dw.fact_checkin. Sin filtros de sede, para comparar lo mismo.'
-              : 'Fuente: dw.fact_cobro y dw.fact_checkin.'
+            datos?.sinFiltroEnIngresos.length
+              ? `Fuente: bi.mv_cobros_mensuales y bi.mv_checkins_mensuales. ${avisoSinFiltro(datos.sinFiltroEnIngresos, 'un cobro no es de una sede')}.`
+              : 'Fuente: bi.mv_cobros_mensuales y bi.mv_checkins_mensuales.'
           }
           table={
             <Tabla

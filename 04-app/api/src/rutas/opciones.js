@@ -3,22 +3,19 @@ import { pool } from '../db.js';
 
 export const opciones = Router();
 
-/** Los valores de los filtros comunes, sacados de las dimensiones (versión vigente). */
+/** Valores de los filtros comunes (bi.vw_opciones_filtro: versión vigente de cada dimensión). */
 opciones.get('/', async (_req, res) => {
-  const [paises, tipos] = await Promise.all([
-    pool.query(`
-      SELECT DISTINCT pais_codigo AS codigo, pais AS nombre
-      FROM dw.dim_sede
-      WHERE sede_key > 0 AND es_actual
-      ORDER BY pais
-    `),
-    pool.query(`
-      SELECT DISTINCT tipo_partner
-      FROM dw.dim_sede
-      WHERE sede_key > 0 AND es_actual
-      ORDER BY tipo_partner
-    `),
-  ]);
-  res.set('Cache-Control', 'max-age=300');
-  res.json({ paises: paises.rows, tiposPartner: tipos.rows.map((r) => r.tipo_partner) });
+    const { rows } = await pool.query(`
+        SELECT filtro, valor, texto
+        FROM bi.vw_opciones_filtro
+        ORDER BY filtro, orden, texto
+    `);
+    const de = (filtro) => rows.filter((r) => r.filtro === filtro).map(({ valor, texto }) => ({ valor, texto }));
+    res.set('Cache-Control', 'max-age=300');
+    res.json({
+        paises: de('pais'),
+        tiposPartner: de('tipo_partner'),
+        planes: de('plan'),
+        modalidades: de('modalidad'),
+    });
 });

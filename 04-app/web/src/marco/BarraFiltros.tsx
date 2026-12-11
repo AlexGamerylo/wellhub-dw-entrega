@@ -1,58 +1,64 @@
 import { useId } from 'react';
+import { useLocation } from 'react-router';
 import { useConsulta } from '../api.ts';
-import { PERIODOS, useFiltros } from '../filtros.ts';
+import { PERIODOS, useFiltros, type NombreFiltro } from '../filtros.ts';
 import { Button } from '../ui/button.tsx';
 
+type Opcion = { valor: string; texto: string };
 type Opciones = {
-  paises: { codigo: string; nombre: string }[];
-  tiposPartner: string[];
+  paises: Opcion[];
+  tiposPartner: Opcion[];
+  planes: Opcion[];
+  modalidades: Opcion[];
 };
 
-const TIPOS: Record<string, string> = {
-  GIMNASIO: 'Gimnasio',
-  ESTUDIO: 'Estudio',
-  APP: 'App',
-  ENTRENADOR: 'Entrenador',
-  OTRO: 'Otro',
+/** Pantallas que eligen el tiempo con su propio drill-down: ahí el período no aplica. */
+const TIEMPO_PROPIO: Record<string, string> = {
+  '/tendencias': 'Aquí el tiempo se elige en el gráfico, de año a trimestre a mes.',
 };
 
-/** Filtros comunes de todas las pantallas (slice y dice). */
+/** Filtros comunes de todas las pantallas (slice con uno, dice con varios a la vez). */
 export function BarraFiltros() {
-  const { filtros, cambiar, limpiar } = useFiltros();
+  const { periodo, valores, cambiar, limpiar, hayFiltros } = useFiltros();
+  const { pathname } = useLocation();
   const opciones = useConsulta<Opciones>('/api/opciones');
-  const datos = opciones.tipo === 'listo' ? opciones.datos : { paises: [], tiposPartner: [] };
-  const hayFiltros = filtros.periodo.valor !== 'u12' || filtros.pais || filtros.tipoPartner;
+  const datos: Opciones =
+    opciones.tipo === 'listo'
+      ? opciones.datos
+      : { paises: [], tiposPartner: [], planes: [], modalidades: [] };
+  const motivoPeriodo = TIEMPO_PROPIO[pathname];
+  const todos = (lista: Opcion[]) => [{ valor: '', texto: 'Todos' }, ...lista];
 
   return (
-    <div className="sticky top-0 z-(--capa-pegajoso) border-b border-borde bg-fondo/95 backdrop-blur">
+    <div className="top-0 z-(--capa-pegajoso) border-b sm:sticky border-borde bg-fondo/95 backdrop-blur">
       <form
         aria-label="Filtros"
         onSubmit={(e) => e.preventDefault()}
         className="mx-auto flex max-w-(--ancho-contenido) flex-wrap items-end gap-x-4 gap-y-3 px-4 py-3 sm:px-6"
       >
         <Lista
+          nombre="periodo"
           etiqueta="Período"
-          valor={filtros.periodo.valor}
-          onChange={(v) => cambiar('periodo', v)}
+          valor={periodo.valor}
+          onChange={cambiar}
           opciones={PERIODOS.map((p) => ({ valor: p.valor, texto: p.texto }))}
+          motivoDeshabilitado={motivoPeriodo}
         />
+        <Lista nombre="pais" etiqueta="País de la sede" valor={valores.pais} onChange={cambiar} opciones={todos(datos.paises)} />
         <Lista
-          etiqueta="País de la sede"
-          valor={filtros.pais}
-          onChange={(v) => cambiar('pais', v)}
-          opciones={[
-            { valor: '', texto: 'Todos' },
-            ...datos.paises.map((p) => ({ valor: p.codigo, texto: p.nombre })),
-          ]}
-        />
-        <Lista
+          nombre="tipo_partner"
           etiqueta="Tipo de partner"
-          valor={filtros.tipoPartner}
-          onChange={(v) => cambiar('tipo_partner', v)}
-          opciones={[
-            { valor: '', texto: 'Todos' },
-            ...datos.tiposPartner.map((t) => ({ valor: t, texto: TIPOS[t] ?? t })),
-          ]}
+          valor={valores.tipo_partner}
+          onChange={cambiar}
+          opciones={todos(datos.tiposPartner)}
+        />
+        <Lista nombre="plan" etiqueta="Plan" valor={valores.plan} onChange={cambiar} opciones={todos(datos.planes)} />
+        <Lista
+          nombre="modalidad"
+          etiqueta="Modalidad de facturación"
+          valor={valores.modalidad}
+          onChange={cambiar}
+          opciones={todos(datos.modalidades)}
         />
         {hayFiltros ? (
           <Button variant="texto" size="s" onClick={limpiar}>
@@ -60,20 +66,30 @@ export function BarraFiltros() {
           </Button>
         ) : null}
       </form>
+      {motivoPeriodo ? (
+        <p className="mx-auto max-w-(--ancho-contenido) px-4 pb-2 text-xs text-secundario sm:px-6">
+          {motivoPeriodo}
+        </p>
+      ) : null}
     </div>
   );
 }
 
 function Lista({
+  nombre,
   etiqueta,
   valor,
   onChange,
   opciones,
+  motivoDeshabilitado,
 }: {
+  nombre: NombreFiltro;
   etiqueta: string;
   valor: string;
-  onChange: (valor: string) => void;
-  opciones: { valor: string; texto: string }[];
+  onChange: (nombre: NombreFiltro, valor: string) => void;
+  opciones: Opcion[];
+  /** Deshabilitado: recibe foco y dice por qué no aplica. */
+  motivoDeshabilitado?: string;
 }) {
   const id = useId();
   return (
@@ -84,8 +100,12 @@ function Lista({
       <select
         id={id}
         value={valor}
-        onChange={(e) => onChange(e.target.value)}
-        className="min-h-(--alto-control-s) min-w-40 cursor-pointer rounded-control border border-borde-campo bg-superficie px-3 text-sm text-texto hover:bg-superficie-encima focus-visible:border-borde-activo focus-visible:shadow-foco-campo focus-visible:outline-none"
+        aria-disabled={motivoDeshabilitado ? true : undefined}
+        title={motivoDeshabilitado}
+        onChange={(e) => {
+          if (!motivoDeshabilitado) onChange(nombre, e.target.value);
+        }}
+        className="min-h-(--alto-control-s) min-w-36 cursor-pointer rounded-control border border-borde-campo bg-superficie px-3 text-sm text-texto hover:bg-superficie-encima focus-visible:border-borde-activo focus-visible:shadow-foco-campo focus-visible:outline-none aria-disabled:cursor-not-allowed aria-disabled:border-transparent aria-disabled:bg-deshabilitado-fondo aria-disabled:text-deshabilitado-texto"
       >
         {opciones.map((o) => (
           <option key={o.valor} value={o.valor}>
