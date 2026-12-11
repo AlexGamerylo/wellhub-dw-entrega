@@ -1,10 +1,14 @@
 import express from 'express';
 import { FiltroInvalido } from './filtros.js';
 import { opciones } from './rutas/opciones.js';
+import { partners } from './rutas/partners.js';
+import { planes } from './rutas/planes.js';
+import { clases } from './rutas/clases.js';
 import { empresas } from './rutas/empresas.js';
 import { resumen } from './rutas/resumen.js';
 import { salud } from './rutas/salud.js';
 import { tendencias } from './rutas/tendencias.js';
+import { validacion } from './rutas/validacion.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -14,6 +18,10 @@ app.use('/api/opciones', opciones);
 app.use('/api/resumen', resumen);
 app.use('/api/tendencias', tendencias);
 app.use('/api/empresas', empresas);
+app.use('/api/partners', partners);
+app.use('/api/planes', planes);
+app.use('/api/clases', clases);
+app.use('/api/validacion', validacion);
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));
 
