@@ -1,0 +1,511 @@
+/*
+ * Tokens del panel (sistema p4p): colores por función, letra, radios, sombras, movimiento,
+ * capas y densidad. Las pantallas usan el nombre de la función (`bg-accion`, `text-secundario`),
+ * nunca un color suelto. Se importa después de `@import "tailwindcss"`.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-blanco: #ffffff;
+
+  /* Estructura: bandas grafito (y la barra lateral mientras exista; se va en la ola 0b) */
+  --color-estructura: #211f1f;
+  --color-sobre-estructura: #d9d7d1;
+
+  /* Acción: grafito (ADR-0106). Un solo botón principal por vista; enlaces en grafito subrayado */
+  --color-accion: #211f1f;
+  --color-accion-encima: #000000; /* al pasar */
+  --color-accion-presionada: #000000; /* + escala .98: el negro ya es el tope */
+  --color-sobre-accion: #fbfbf9;
+  --color-sobre-accion-presionada: #f2f1ed;
+  --color-accion-suave: #e8e6e0; /* botón suave; secundario al pasar */
+  --color-accion-suave-encima: #dedbd4;
+  --color-enlace-subrayado: #a39f99;
+  --color-tinte-accion: #f8e4de; /* paso activo, ayudas, fila seleccionada (= seleccion) */
+
+  /* Foco, selección y acento: bermellón, escaso (ADR-0106) */
+  --color-foco: #d73217; /* anillo de 2 px con 2 px de separación */
+  --color-foco-claro: #f0603f; /* el foco sobre grafito */
+  --color-foco-halo: #f6d2c8; /* halo de 4 px en campos, con el borde en grafito */
+  --color-seleccion: #f8e4de; /* fila, celda o tarjeta elegida */
+  --color-seleccion-marca: #d73217; /* barra de 3 px al borde de lo elegido; punto del paso activo */
+  --color-acento-texto: #c42c13; /* rótulos y cifra destacada */
+
+  /* Certifica: solo la marca de sello, los logros y el logo */
+  --color-certifica: #0b7266;
+  --color-certifica-claro: #6fd3c7;
+  --color-certifica-fondo: #e3f4f1; /* insignias de logros y etapas buenas */
+
+  /* Superficies y texto: neutros cálidos del papel */
+  --color-fondo: #f2f1ed; /* papel: fondo de la vista */
+  --color-superficie: #fbfbf9; /* tarjetas, campos, menús, diálogos */
+  --color-superficie-suave: #f0eee9; /* = superficie-encima (la burbuja que espera) */
+  --color-superficie-encima: #f0eee9; /* fila o elemento bajo el puntero */
+  --color-hundido: #e8e6e0; /* cabecera de tabla, pistas, esqueletos, pozo de código */
+  --color-texto: #211f1f;
+  --color-secundario: #67635f; /* ayuda, metadatos, marcador de posición */
+  --color-borde: #d9d7d1; /* divisores y contornos decorativos (nunca solo) */
+  --color-borde-fuerte: #c4c1bb;
+  --color-borde-campo: #7d7974; /* contorno de campos, casillas, interruptores: ≥ 3:1 */
+  --color-borde-activo: #211f1f; /* campo con foco o abierto */
+
+  /* Estados: siempre con texto o ícono, nunca solo color. `error` es el «peligro» del kit. */
+  --color-exito: #2f6b3a;
+  --color-exito-fondo: #e2eee0;
+  --color-aviso: #8a5a00;
+  --color-aviso-fondo: #f7ebd0;
+  --color-error: #a3192f;
+  --color-error-encima: #861325;
+  --color-error-fondo: #f9e1e3;
+  --color-info: #6b3a86; /* ciruela (ADR-0113) */
+  --color-info-fondo: #efe6f3;
+  --color-deshabilitado-fondo: #ebe9e4;
+  --color-deshabilitado-texto: #8a8680; /* junto al control se dice por qué no se puede (PP-4) */
+
+  /* Series de los gráficos (los usan desde la ola 0b) */
+  --color-grafico-1: #211f1f;
+  --color-grafico-2: #d73217;
+  --color-grafico-3: #7a4a9a;
+  --color-grafico-4: #0b7266;
+  --color-grafico-5: #9c6f22;
+  --color-grafico-6: #a39f99;
+  /* Grises de datos (kit, `--dato-gris-1…7`): de más a menos intenso. Escalas ordenadas (cohortes,
+     mapa de calor); del 5 al 7, solo rellenos y siempre con su número escrito encima. */
+  --color-dato-gris-1: #211f1f;
+  --color-dato-gris-2: #4a4644;
+  --color-dato-gris-3: #67635f;
+  --color-dato-gris-4: #8a8680;
+  --color-dato-gris-5: #a39f99;
+  --color-dato-gris-6: #c4c1bb;
+  --color-dato-gris-7: #e8e6e0;
+
+  /* PP-6: QR e impresos con papel y tinta fijos (no cambian con el tono); píxel del monograma p▪p */
+  --color-qr-fondo: #ffffff;
+  --color-qr-tinta: #000000;
+  --color-logo-pixel: #d73217;
+
+  /* Tipografía: Mona Sans (variable, ancho y peso) y IBM Plex Mono para cifras y códigos. Las carga
+     `apps/web/src/app/fuentes.ts`, desde nuestro dominio (ADR-0022). */
+  --font-sans: var(--p4p-letra, 'Mona Sans'), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:
+    var(--p4p-letra-cifras, 'IBM Plex Mono'), ui-monospace, 'Cascadia Mono', Menlo, monospace;
+  /* Pesos del kit: medio 540, fuerte 650 (rótulos y botones), título 720 */
+  --font-weight-normal: 400;
+  --font-weight-medium: 540;
+  --font-weight-semibold: 650;
+  --font-weight-bold: 720;
+
+  /* Escala del panel (kit): 12 · 13 · 14 · 15 · 16 · 20 · 24 · 28 · 32. `2xs` (12) solo para
+     metadatos, ejes y chips compactos; `ui` (15) para la navegación y los controles compactos. */
+  --text-*: initial;
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.3;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
+
+  /* Radios (D-054). Los nombres de antes quedan como alias: campo = control, panel = tarjeta,
+     flota = menú. */
+  --radius-xs: 6px; /* insignias, casilla */
+  --radius-control: 12px; /* campos, botón chico, elementos de menú */
+  --radius-boton: 14px; /* botón normal y grande */
+  --radius-menu: 16px; /* menú emergente, información emergente */
+  --radius-tarjeta: 20px; /* tarjetas, paneles */
+  --radius-dialogo: 24px; /* diálogo, hoja */
+  --radius-pastilla: 999px; /* chips, interruptor, segmentos */
+  --radius-campo: 12px;
+  --radius-panel: 20px;
+  --radius-flota: 16px;
+
+  /* Elevación: lo plano se separa con un borde; nunca una tarjeta con sombra dentro de otra.
+     `elevada` al arrastrar; `flota` menús e información emergente; `encima` diálogos y hojas. */
+  --shadow-*: initial;
+  --shadow-elevada: 0 1px 2px rgb(33 31 31 / 0.06), 0 8px 24px rgb(33 31 31 / 0.07);
+  --shadow-flota: 0 2px 4px rgb(33 31 31 / 0.06), 0 16px 32px rgb(33 31 31 / 0.12);
+  --shadow-encima: 0 4px 8px rgb(33 31 31 / 0.08), 0 32px 64px rgb(33 31 31 / 0.18);
+  --shadow-boton: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 6px 16px rgb(33 31 31 / 0.18);
+  --shadow-foco-campo: 0 0 0 4px var(--color-foco-halo);
+  /* La barra de 3 px de lo elegido (fila, conversación, enlace de la consola) y su versión abajo
+     (pestañas, etapas), sin pseudoelemento. */
+  --shadow-marca-seleccion: inset 3px 0 0 var(--color-seleccion-marca);
+  --shadow-marca-seleccion-abajo: inset 0 -3px 0 var(--color-seleccion-marca);
+  --shadow-foco-campo-error: 0 0 0 4px var(--color-error-fondo); /* campo con error y con foco */
+
+  /* Movimiento (kit, movimiento.html): se anima solo transform y opacity. `salida` es la curva
+     estándar del kit, para lo que entra o responde (por defecto); `retiro`, para lo que se va. */
+  --ease-*: initial;
+  --ease-estandar: cubic-bezier(0.2, 0, 0, 1);
+  --ease-salida: cubic-bezier(0.2, 0, 0, 1);
+  --ease-retiro: cubic-bezier(0.3, 0, 1, 1); /* solo al cerrar, y más corto que la entrada */
+  --ease-movimiento: cubic-bezier(0.77, 0, 0.175, 1); /* lo que ya está y cambia de lugar */
+  --ease-cajon: cubic-bezier(0.32, 0.72, 0, 1); /* paneles laterales y hojas del teléfono */
+
+  /* El único momento con carácter: la marca de sello que cae y se asienta (R6). */
+  --animate-*: initial;
+  --animate-sellar: sellar 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-girar: girar 0.7s linear infinite;
+  /* Barra de avance indeterminada (`ProgressBar`, kit avance.css): el relleno va y vuelve. Con
+     «reducir movimiento» no se desplaza: late (`latido`, abajo). */
+  --animate-barrido: barrido 1100ms cubic-bezier(0.2, 0, 0, 1) infinite alternate;
+  @keyframes barrido {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(150%);
+    }
+  }
+  @keyframes latido {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes sellar {
+    0% {
+      opacity: 0;
+      transform: scale(1.45) rotate(-16deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(0.93) rotate(2deg);
+    }
+    78% {
+      transform: scale(1.03) rotate(-1deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(-4deg);
+    }
+  }
+  @keyframes sellar-fundido {
+    from {
+      opacity: 0;
+      transform: rotate(-4deg);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(-4deg);
+    }
+  }
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* Duraciones: `duration-(--dur-media)`. La salida es más rápida que la entrada. `inmediata` y
+       `corta` son los nombres de antes (alias de `instante` y `rapida`). */
+    --dur-instante: 100ms; /* presionar, marcar una casilla */
+    --dur-rapida: 150ms; /* hover, menús, información emergente */
+    --dur-media: 200ms; /* hojas, acordeón, indicador de pestaña */
+    --dur-entrada: 300ms; /* diálogos, avisos */
+    --dur-vista: 350ms; /* cambio de vista o de paso (asistentes) */
+    --dur-inmediata: 100ms;
+    --dur-corta: 150ms;
+    --dur-larga: 420ms; /* el momento del sello */
+
+    /* Capas: `z-(--capa-menu)`. Nunca un `z-50` suelto. Un solo orden en todo el producto. */
+    --capa-pegajoso: 10; /* cabecera de tabla, barra de guardar, acciones en lote */
+    --capa-barra: 20; /* barra superior y barra inferior del teléfono */
+    --capa-navegacion: 20; /* nombre de antes de `barra` */
+    --capa-cajon: 30; /* cajón del menú en el teléfono, hoja lateral */
+    --capa-menu: 40; /* menús y combos desplegados */
+    --capa-dialogo: 50;
+    --capa-aviso: 60; /* avisos con «Deshacer» */
+    --capa-emergente: 70; /* información emergente, por encima de todo */
+
+    /* Densidad (S-2): cómoda por defecto; compacta (`data-densidad="compacta"`) en tablas largas. */
+    --alto-control: 44px; /* botón y campo */
+    --alto-control-s: 36px; /* barras de herramientas, filtros */
+    --alto-control-l: 52px; /* acción final de un asistente, teléfono */
+    --alto-fila: 48px; /* fila de tabla o lista */
+    --relleno-control: 14px;
+    --objetivo-tactil: 44px; /* mínimo en el teléfono */
+    --alto-barra: 64px; /* barra superior de la aplicación; 56 en el teléfono (PP-6) */
+
+    /* Anchos de contenido */
+    --ancho-contenido: 1240px;
+    --ancho-lectura: 680px;
+    --ancho-formulario: 560px;
+  }
+  [data-densidad='compacta'] {
+    --alto-control: 36px;
+    --alto-control-s: 30px;
+    --alto-control-l: 44px;
+    --alto-fila: 36px;
+    --relleno-control: 10px;
+  }
+  /* Tono oscuro (kit, sistema.css): dentro de una banda grafito los roles se invierten. */
+  .tono-oscuro {
+    --color-fondo: #211f1f;
+    --color-superficie: #2f2c2b;
+    --color-superficie-suave: #353231;
+    --color-superficie-encima: #353231;
+    --color-hundido: #191717;
+    --color-borde: #3d3a38;
+    --color-borde-fuerte: #4a4644;
+    --color-borde-campo: #8a8680;
+    --color-borde-activo: #f2f1ed;
+    --color-texto: #f2f1ed;
+    --color-secundario: #a39f99;
+    --color-accion: #f2f1ed; /* el botón se invierte */
+    --color-accion-encima: #ffffff;
+    --color-accion-presionada: #ffffff;
+    --color-sobre-accion: #211f1f;
+    --color-accion-suave: #2f2c2b;
+    --color-accion-suave-encima: #3a3735;
+    --color-foco: #f0603f;
+    --color-foco-halo: rgb(240 96 63 / 0.35);
+    --color-seleccion: #3f2a25;
+    --color-tinte-accion: #3f2a25;
+    --color-seleccion-marca: #f0603f;
+    --color-acento-texto: #f47a5c;
+    --color-error: #ff8f9b;
+    --color-error-encima: #ffb3bb;
+    --color-error-fondo: #3d1f24;
+    --color-exito: #8ccf98;
+    --color-exito-fondo: #1f3324;
+    --color-aviso: #e9b85a;
+    --color-aviso-fondo: #3a2e15;
+    --color-info: #d1b3e6;
+    --color-info-fondo: #2e2236;
+    --color-deshabilitado-fondo: #2a2827;
+    --color-deshabilitado-texto: #6f6b66;
+    /* En lo oscuro, más intenso = más claro. */
+    --color-dato-gris-1: #f2f1ed;
+    --color-dato-gris-2: #c4c1bb;
+    --color-dato-gris-3: #a39f99;
+    --color-dato-gris-4: #8a8680;
+    --color-dato-gris-5: #67635f;
+    --color-dato-gris-6: #4a4644;
+    --color-dato-gris-7: #353231;
+    color: var(--color-texto);
+  }
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    accent-color: var(--color-accion);
+  }
+  body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    text-wrap: balance;
+    font-stretch: 104%; /* Mona Sans un poco más ancha en los títulos (kit) */
+  }
+  a {
+    color: var(--color-accion);
+  }
+  /* Un enlace sin clases va dentro de un texto: grafito subrayado, para no depender del color
+     (WCAG 1.4.1). Los que tienen clases deciden su propio estilo. */
+  a:not([class]) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-enlace-subrayado);
+    text-underline-offset: 0.15em;
+  }
+  a:not([class]):hover {
+    text-decoration-color: currentColor;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+  /* Sobre grafito, el foco pasa al bermellón claro. */
+  .zona-oscura :focus-visible,
+  .tono-oscuro :focus-visible {
+    outline-color: var(--color-foco-claro);
+  }
+  /* Lo que no se dibuja también se ve (craft-floor de `impeccable`): selección, cursor y barras. */
+  ::selection {
+    background: var(--color-seleccion);
+    color: var(--color-texto);
+  }
+  input,
+  textarea {
+    caret-color: var(--color-foco);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-borde-fuerte) transparent;
+  }
+  /* Reducir movimiento: fuera lo que se desplaza o cambia de tamaño; los fundidos y cambios de color
+     que confirman una acción se quedan, más cortos. Pendiente (PP-13): que cada componente lo
+     resuelva por su cuenta y quitar esta regla global. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: var(--dur-inmediata) !important;
+      transition-property: opacity, color, background-color, border-color, outline-color !important;
+      scroll-behavior: auto !important;
+    }
+    /* El sello no cae: aparece con un fundido corto (R6). */
+    .animate-sellar {
+      animation: sellar-fundido var(--dur-corta) var(--ease-salida) both !important;
+    }
+    /* La barra indeterminada no se desplaza: late en su sitio. */
+    .animate-barrido {
+      animation: latido 1400ms var(--ease-estandar) infinite !important;
+    }
+  }
+}
+
+/*
+ * Movimiento de lo que flota (R2; manual: fundamentos/movimiento.md). Los diálogos y paneles son
+ * `<dialog>` nativos: entran con `@starting-style` y salen con `allow-discrete`. Los menús y combos
+ * de Radix crecen desde su botón con `data-state` y el origen que calcula Radix.
+ */
+@layer components {
+  .ui-dialogo {
+    transition:
+      opacity var(--dur-entrada) var(--ease-salida),
+      transform var(--dur-entrada) var(--ease-salida),
+      overlay var(--dur-entrada) allow-discrete,
+      display var(--dur-entrada) allow-discrete;
+  }
+  .ui-dialogo:not([open]) {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  @starting-style {
+    .ui-dialogo[open] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  .ui-hoja {
+    transition:
+      transform var(--dur-entrada) var(--ease-cajon),
+      overlay var(--dur-entrada) allow-discrete,
+      display var(--dur-entrada) allow-discrete;
+  }
+  .ui-hoja:not([open]) {
+    transform: translateX(100%);
+  }
+  @starting-style {
+    .ui-hoja[open] {
+      transform: translateX(100%);
+    }
+  }
+  /* En el teléfono, el panel lateral sube desde abajo. */
+  @media (width < 40rem) {
+    .ui-hoja:not([open]) {
+      transform: translateY(100%);
+    }
+    @starting-style {
+      .ui-hoja[open] {
+        transform: translateY(100%);
+      }
+    }
+  }
+  .ui-dialogo::backdrop,
+  .ui-hoja::backdrop {
+    background: rgb(33 31 31 / 0.48); /* velo */
+    transition:
+      background-color var(--dur-media) ease,
+      overlay var(--dur-media) allow-discrete,
+      display var(--dur-media) allow-discrete;
+  }
+  @starting-style {
+    .ui-dialogo[open]::backdrop,
+    .ui-hoja[open]::backdrop {
+      background: transparent;
+    }
+  }
+  .ui-flota[data-state='open'] {
+    transform-origin: var(
+      --radix-dropdown-menu-content-transform-origin,
+      var(--radix-popover-content-transform-origin, var(--radix-tooltip-content-transform-origin))
+    );
+    animation: ui-crece var(--dur-corta) var(--ease-salida);
+  }
+  .ui-flota[data-state='closed'] {
+    animation: ui-se-va var(--dur-inmediata) ease forwards;
+  }
+  .ui-aviso {
+    /* Kit: entra en 300 ms y sale en 150 ms. */
+    animation: ui-sube var(--dur-entrada) var(--ease-salida);
+  }
+  .ui-aviso[data-saliendo] {
+    animation: ui-baja var(--dur-corta) ease forwards;
+  }
+  .ui-esqueleto {
+    background: linear-gradient(
+      90deg,
+      var(--color-hundido) 0%,
+      var(--color-superficie-suave) 50%,
+      var(--color-hundido) 100%
+    );
+    background-size: 200% 100%;
+    animation: ui-brillo 1.4s linear infinite;
+  }
+  @keyframes ui-crece {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+  @keyframes ui-se-va {
+    to {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  @keyframes ui-sube {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+  @keyframes ui-baja {
+    to {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes ui-brillo {
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/*
+ * Marca del negocio en sus páginas públicas (C3.4): la página fija `--marca`… con `brandTheme` de
+ * @crm/contracts (texto por contraste); sin ellos, grafito (ADR-0112 P-6). Solo en páginas públicas. Van en
+ * `@theme inline` para que la clase use `var(--marca)` donde se pinta: en un `@theme` normal la
+ * variable se resolvía en la raíz y siempre salía el color de reserva (C3.8).
+ */
+@theme inline {
+  --color-marca: var(--marca, #211f1f);
+  --color-sobre-marca: var(--sobre-marca, #ffffff);
+  --color-marca-acento: var(--marca-acento, #211f1f);
+  --color-marca-fondo: var(--marca-fondo, #f2f2f2); /* = brandTheme(grafito).background */
+}
