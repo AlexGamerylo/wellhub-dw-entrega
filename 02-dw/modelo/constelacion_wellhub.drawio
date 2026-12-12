@@ -1,0 +1,260 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T22:40:00.000Z" agent="draw.io" version="24.7.17" type="device">
+  <diagram id="constelacion-wellhub-dw" name="Constelacion wellhub_dw">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2060" pageHeight="1340" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Titulo -->
+        <mxCell id="title" value="&lt;b&gt;Modelo Dimensional — Data Warehouse wellhub_dw (Constelación de Hechos)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot; color=&quot;#555555&quot;&gt;Esquema dw · 3 tablas de hechos · 9 dimensiones conformadas y de apoyo · Claves subrogadas enteras · Miembro desconocido (-1)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=16;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="380" y="18" width="1300" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== FILA 1: DIMENSIONES SUPERIORES ==================== -->
+
+        <!-- dw.dim_contrato -->
+        <mxCell id="dim_contrato" value="&lt;b&gt;dw.dim_contrato&lt;/b&gt; (SCD 1)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;fillColor=#E6E6E6;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#333333;strokeWidth=1.2;fontFamily=Helvetica;fontSize=12;fontColor=#111111;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="320" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_contrato_body" value="&lt;b&gt;PK&lt;/b&gt; contrato_key : INT&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; contrato_id : UUID&lt;br&gt;modalidad_facturacion : VARCHAR(30)&lt;br&gt;porcentaje_subsidio : NUMERIC(5,2)&lt;br&gt;rango_subsidio : VARCHAR(20)&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;fecha_inicio : DATE&lt;br&gt;fecha_fin : DATE" style="text;strokeColor=#333333;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="dim_contrato">
+          <mxGeometry y="30" width="320" height="152" as="geometry" />
+        </mxCell>
+
+        <!-- dw.dim_usuario -->
+        <mxCell id="dim_usuario" value="&lt;b&gt;dw.dim_usuario&lt;/b&gt; (SCD 2 · sin PII)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;fillColor=#E6E6E6;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#333333;strokeWidth=1.2;fontFamily=Helvetica;fontSize=12;fontColor=#111111;html=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="110" width="330" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_usuario_body" value="&lt;b&gt;PK&lt;/b&gt; usuario_key : INT&lt;br&gt;usuario_id : UUID (BK)&lt;br&gt;tipo_usuario : VARCHAR(20)&lt;br&gt;pais_registro : CHAR(2)&lt;br&gt;estado_elegibilidad : VARCHAR(20) &lt;i&gt;[SCD 2]&lt;/i&gt;&lt;br&gt;fecha_alta : DATE&lt;br&gt;cohorte_alta : CHAR(7)&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;fecha_inicio : DATE · fecha_fin : DATE&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;es_actual : BOOLEAN · version : SMALLINT&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#666666&quot; style=&quot;font-size:10px;&quot;&gt;UQ (usuario_id, fecha_inicio)&lt;/font&gt;" style="text;strokeColor=#333333;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="dim_usuario">
+          <mxGeometry y="30" width="330" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- dw.dim_tiempo -->
+        <mxCell id="dim_tiempo" value="&lt;b&gt;dw.dim_tiempo&lt;/b&gt; (Estática · 2024–2027)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;fillColor=#E6E6E6;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#333333;strokeWidth=1.2;fontFamily=Helvetica;fontSize=12;fontColor=#111111;html=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="90" width="350" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_tiempo_body" value="&lt;b&gt;PK&lt;/b&gt; tiempo_key : INT (AAAAMMDD)&lt;br&gt;fecha : DATE&lt;br&gt;dia : SMALLINT&lt;br&gt;dia_semana : SMALLINT (1=lunes)&lt;br&gt;nombre_dia : VARCHAR(10)&lt;br&gt;es_fin_semana : BOOLEAN&lt;br&gt;es_feriado : BOOLEAN&lt;br&gt;nombre_feriado : VARCHAR(60)&lt;br&gt;semana_anio : SMALLINT&lt;br&gt;mes : SMALLINT&lt;br&gt;nombre_mes : VARCHAR(12)&lt;br&gt;anio_mes : CHAR(7)&lt;br&gt;trimestre : SMALLINT&lt;br&gt;nombre_trimestre : CHAR(7)&lt;br&gt;semestre : SMALLINT&lt;br&gt;anio : SMALLINT" style="text;strokeColor=#333333;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="dim_tiempo">
+          <mxGeometry y="30" width="350" height="280" as="geometry" />
+        </mxCell>
+
+        <!-- dw.dim_sede -->
+        <mxCell id="dim_sede" value="&lt;b&gt;dw.dim_sede&lt;/b&gt; (SCD 2 · partner aplanado)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;fillColor=#E6E6E6;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#333333;strokeWidth=1.2;fontFamily=Helvetica;fontSize=12;fontColor=#111111;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="90" width="380" height="335" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_sede_body" value="&lt;b&gt;PK&lt;/b&gt; sede_key : INT&lt;br&gt;sede_id : UUID (BK)&lt;br&gt;nombre_sede : VARCHAR(150)&lt;br&gt;ciudad : VARCHAR(100)&lt;br&gt;provincia : VARCHAR(100)&lt;br&gt;pais_codigo : CHAR(2)&lt;br&gt;pais : VARCHAR(60)&lt;br&gt;region : VARCHAR(60)&lt;br&gt;zona_horaria : VARCHAR(50)&lt;br&gt;radio_checkin_m : INT&lt;br&gt;estado : VARCHAR(20) &lt;i&gt;[SCD 2]&lt;/i&gt;&lt;br&gt;partner_id : UUID&lt;br&gt;nombre_partner : VARCHAR(150)&lt;br&gt;tipo_partner : VARCHAR(30)&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;fecha_inicio : DATE · fecha_fin : DATE&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;es_actual : BOOLEAN · version : SMALLINT&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#666666&quot; style=&quot;font-size:10px;&quot;&gt;UQ (sede_id, fecha_inicio)&lt;/font&gt;" style="text;strokeColor=#333333;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="dim_sede">
+          <mxGeometry y="30" width="380" height="305" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== FILA 2: TABLAS DE HECHOS ==================== -->
+
+        <!-- dw.fact_cobro -->
+        <mxCell id="fact_cobro" value="&lt;b&gt;dw.fact_cobro&lt;/b&gt; (Grano: 1 cobro)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;fillColor=#222222;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#111111;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;html=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="560" width="360" height="255" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_cobro_body" value="&lt;b&gt;FK&lt;/b&gt; tiempo_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; usuario_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; empresa_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; contrato_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; plan_key : INT&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;--- Dimensiones degeneradas ---&lt;/font&gt;&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; pago_usuario_id : UUID&lt;br&gt;estado_cobro : VARCHAR(20)&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;--- Medidas ---&lt;/font&gt;&lt;br&gt;es_aprobado : SMALLINT (0/1)&lt;br&gt;importe_usuario_usd : NUMERIC(12,2)&lt;br&gt;subsidio_empresa_usd : NUMERIC(12,2)&lt;br&gt;ingreso_total_usd : NUMERIC(12,2)" style="text;strokeColor=#111111;fillColor=#F7F7F7;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="fact_cobro">
+          <mxGeometry y="32" width="360" height="223" as="geometry" />
+        </mxCell>
+
+        <!-- dw.fact_checkin -->
+        <mxCell id="fact_checkin" value="&lt;b&gt;dw.fact_checkin&lt;/b&gt; (Hecho principal · Grano: 1 visita)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;fillColor=#222222;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#111111;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;html=1;" vertex="1" parent="1">
+          <mxGeometry x="810" y="545" width="390" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_checkin_body" value="&lt;b&gt;FK&lt;/b&gt; tiempo_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; usuario_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; empresa_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; contrato_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; plan_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; sede_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; estado_checkin_key : INT&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;--- Dimensiones degeneradas ---&lt;/font&gt;&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; checkin_id : UUID&lt;br&gt;hora : SMALLINT (0–23 local)&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;--- Medidas ---&lt;/font&gt;&lt;br&gt;cantidad : SMALLINT (1)&lt;br&gt;es_aprobado : SMALLINT (0/1)&lt;br&gt;distancia_sede_m : INT&lt;br&gt;minutos_confirmacion : NUMERIC(8,2)&lt;br&gt;tarifa_aplicada_usd : NUMERIC(12,4)&lt;br&gt;importe_partner_usd : NUMERIC(12,4)" style="text;strokeColor=#111111;fillColor=#F7F7F7;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="fact_checkin">
+          <mxGeometry y="32" width="390" height="288" as="geometry" />
+        </mxCell>
+
+        <!-- dw.fact_reserva -->
+        <mxCell id="fact_reserva" value="&lt;b&gt;dw.fact_reserva&lt;/b&gt; (Grano: 1 reserva)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;fillColor=#222222;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#111111;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="555" width="370" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="fact_reserva_body" value="&lt;b&gt;FK&lt;/b&gt; tiempo_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; usuario_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; empresa_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; sede_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; actividad_key : INT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; estado_reserva_key : INT&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;--- Dimensiones degeneradas ---&lt;/font&gt;&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; reserva_id : UUID&lt;br&gt;actividad_id : UUID&lt;br&gt;hora_clase : SMALLINT (0–23 local)&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;--- Medidas ---&lt;/font&gt;&lt;br&gt;cantidad : SMALLINT (1)&lt;br&gt;es_cancelada : SMALLINT (0/1)&lt;br&gt;es_utilizada : SMALLINT (0/1)&lt;br&gt;horas_anticipacion : NUMERIC(8,2)&lt;br&gt;capacidad_clase : INT" style="text;strokeColor=#111111;fillColor=#F7F7F7;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="fact_reserva">
+          <mxGeometry y="32" width="370" height="273" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== FILA 3: DIMENSIONES INFERIORES ==================== -->
+
+        <!-- dw.dim_plan -->
+        <mxCell id="dim_plan" value="&lt;b&gt;dw.dim_plan&lt;/b&gt; (SCD 2)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;fillColor=#E6E6E6;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#333333;strokeWidth=1.2;fontFamily=Helvetica;fontSize=12;fontColor=#111111;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1020" width="330" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_plan_body" value="&lt;b&gt;PK&lt;/b&gt; plan_key : INT&lt;br&gt;plan_id : UUID (BK)&lt;br&gt;codigo : VARCHAR(30)&lt;br&gt;nombre : VARCHAR(80)&lt;br&gt;nivel : SMALLINT&lt;br&gt;precio_base : NUMERIC(12,2) &lt;i&gt;[SCD 2]&lt;/i&gt;&lt;br&gt;periodicidad : VARCHAR(15)&lt;br&gt;estado : VARCHAR(20) &lt;i&gt;[SCD 2]&lt;/i&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;fecha_inicio : DATE · fecha_fin : DATE&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;es_actual : BOOLEAN · version : SMALLINT&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#666666&quot; style=&quot;font-size:10px;&quot;&gt;UQ (plan_id, fecha_inicio)&lt;/font&gt;" style="text;strokeColor=#333333;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="dim_plan">
+          <mxGeometry y="30" width="330" height="215" as="geometry" />
+        </mxCell>
+
+        <!-- dw.dim_empresa -->
+        <mxCell id="dim_empresa" value="&lt;b&gt;dw.dim_empresa&lt;/b&gt; (SCD 2)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;fillColor=#E6E6E6;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#333333;strokeWidth=1.2;fontFamily=Helvetica;fontSize=12;fontColor=#111111;html=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="1020" width="350" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_empresa_body" value="&lt;b&gt;PK&lt;/b&gt; empresa_key : INT&lt;br&gt;empresa_id : UUID (BK)&lt;br&gt;nombre_comercial : VARCHAR(150)&lt;br&gt;identificacion_fiscal : VARCHAR(40)&lt;br&gt;pais_codigo : CHAR(2)&lt;br&gt;pais : VARCHAR(60)&lt;br&gt;estado : VARCHAR(20) &lt;i&gt;[SCD 2]&lt;/i&gt;&lt;br&gt;fecha_alta : DATE&lt;br&gt;rango_tamano : VARCHAR(20)&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;fecha_inicio : DATE · fecha_fin : DATE&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;es_actual : BOOLEAN · version : SMALLINT&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#666666&quot; style=&quot;font-size:10px;&quot;&gt;UQ (empresa_id, fecha_inicio)&lt;/font&gt;" style="text;strokeColor=#333333;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="dim_empresa">
+          <mxGeometry y="30" width="350" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- dw.dim_estado_checkin -->
+        <mxCell id="dim_estado_checkin" value="&lt;b&gt;dw.dim_estado_checkin&lt;/b&gt; (Basura · 40 filas)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;fillColor=#F0F0F0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#444444;strokeWidth=1.2;dashed=1;fontFamily=Helvetica;fontSize=12;fontColor=#111111;html=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="1020" width="330" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_estado_checkin_body" value="&lt;b&gt;PK&lt;/b&gt; estado_checkin_key : INT&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;metodo_validacion : VARCHAR(30)&lt;br&gt;con_reserva : VARCHAR(5)" style="text;strokeColor=#444444;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="dim_estado_checkin">
+          <mxGeometry y="30" width="330" height="88" as="geometry" />
+        </mxCell>
+
+        <!-- dw.dim_actividad -->
+        <mxCell id="dim_actividad" value="&lt;b&gt;dw.dim_actividad&lt;/b&gt; (SCD 1)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;fillColor=#E6E6E6;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#333333;strokeWidth=1.2;fontFamily=Helvetica;fontSize=12;fontColor=#111111;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="1020" width="320" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_actividad_body" value="&lt;b&gt;PK&lt;/b&gt; actividad_key : INT&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; nombre_actividad : VARCHAR(100)&lt;br&gt;categoria : VARCHAR(40)" style="text;strokeColor=#333333;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="dim_actividad">
+          <mxGeometry y="30" width="320" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- dw.dim_estado_reserva -->
+        <mxCell id="dim_estado_reserva" value="&lt;b&gt;dw.dim_estado_reserva&lt;/b&gt; (Basura · 12 filas)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;fillColor=#F0F0F0;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;strokeColor=#444444;strokeWidth=1.2;dashed=1;fontFamily=Helvetica;fontSize=12;fontColor=#111111;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="1020" width="330" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="dim_estado_reserva_body" value="&lt;b&gt;PK&lt;/b&gt; estado_reserva_key : INT&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;origen : VARCHAR(20)" style="text;strokeColor=#444444;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=5;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#111111;html=1;" vertex="1" parent="dim_estado_reserva">
+          <mxGeometry y="30" width="330" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Leyenda -->
+        <mxCell id="legend" value="&lt;b&gt;Convenciones y jerarquías&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Encabezado oscuro:&lt;/b&gt; tabla de hechos (cardinalidad N en el hecho, 1 en la dimensión) · &lt;b&gt;Encabezado gris:&lt;/b&gt; dimensión · &lt;b&gt;Borde punteado:&lt;/b&gt; dimensión basura.&lt;br&gt;• &lt;b&gt;BK:&lt;/b&gt; clave de negocio del OLTP · &lt;b&gt;DD:&lt;/b&gt; dimensión degenerada · &lt;b&gt;[SCD 2]:&lt;/b&gt; atributo que genera nueva versión histórica.&lt;br&gt;• &lt;b&gt;Jerarquías:&lt;/b&gt; tiempo (día→mes→trimestre→semestre→año y día→semana→año) · sede (sede→ciudad→provincia→país→región y sede→partner→tipo) · empresa (empresa→país) · plan (plan→nivel) · actividad (actividad→categoría).&lt;br&gt;• &lt;b&gt;Integridad:&lt;/b&gt; todas las dimensiones incluyen miembro desconocido con clave &lt;b&gt;-1&lt;/b&gt;; todas las FK de hechos son NOT NULL." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;fillColor=#FAFAFA;strokeColor=#666666;strokeWidth=1;fontFamily=Helvetica;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="860" y="1165" width="1110" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== RELACIONES (18 FKs: N en Hecho -> 1 en Dimension) ==================== -->
+
+        <!-- fact_cobro (5 FKs) -->
+        <mxCell id="e_cobro_contrato" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_cobro" target="dim_contrato">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cobro_usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_cobro" target="dim_usuario">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="495" />
+              <mxPoint x="522" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cobro_tiempo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.82;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_cobro" target="dim_tiempo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="455" y="475" />
+              <mxPoint x="910" y="475" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cobro_plan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_cobro" target="dim_plan">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="925" />
+              <mxPoint x="225" y="925" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cobro_empresa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_cobro" target="dim_empresa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="925" />
+              <mxPoint x="538" y="925" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- fact_checkin (7 FKs) -->
+        <mxCell id="e_checkin_contrato" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.1;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_checkin" target="dim_contrato">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="849" y="515" />
+              <mxPoint x="316" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_checkin_usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.28;exitY=0;exitDx=0;exitDy=0;entryX=0.55;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_checkin" target="dim_usuario">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="919" y="495" />
+              <mxPoint x="622" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_checkin_tiempo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.52;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_checkin" target="dim_tiempo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_checkin_sede" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.82;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_checkin" target="dim_sede">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="495" />
+              <mxPoint x="1375" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_checkin_plan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.82;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_checkin" target="dim_plan">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="869" y="965" />
+              <mxPoint x="331" y="965" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_checkin_empresa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.55;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_checkin" target="dim_empresa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="947" y="940" />
+              <mxPoint x="643" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_checkin_estado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_checkin" target="dim_estado_checkin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- fact_reserva (6 FKs) -->
+        <mxCell id="e_reserva_usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.15;exitY=0;exitDx=0;exitDy=0;entryX=0.85;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_reserva" target="dim_usuario">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1536" y="455" />
+              <mxPoint x="720" y="455" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reserva_tiempo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.82;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_reserva" target="dim_tiempo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1628" y="475" />
+              <mxPoint x="1127" y="475" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reserva_sede" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_reserva" target="dim_sede">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1739" y="510" />
+              <mxPoint x="1565" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reserva_empresa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_reserva" target="dim_empresa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1536" y="988" />
+              <mxPoint x="748" y="988" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reserva_actividad" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.45;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_reserva" target="dim_actividad">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1647" y="935" />
+              <mxPoint x="1420" y="935" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reserva_estado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;startArrow=ERmany;startFill=0;endArrow=ERone;endFill=0;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fact_reserva" target="dim_estado_reserva">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1776" y="935" />
+              <mxPoint x="1805" y="935" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
