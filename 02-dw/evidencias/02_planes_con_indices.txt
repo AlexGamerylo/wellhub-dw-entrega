@@ -1,0 +1,195 @@
+========================================================================
+Q1: Check-ins por mes (primer trimestre 2026, con ROLLUP por trimestre)
+========================================================================
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=17978.23..17978.82 rows=237 width=66) (actual time=77.210..77.212 rows=6 loops=1)
+   Sort Key: t.anio, t.nombre_trimestre, t.anio_mes
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=12 read=1300
+   ->  MixedAggregate  (cost=81.05..17968.88 rows=237 width=66) (actual time=75.576..75.581 rows=6 loops=1)
+         Hash Key: t.anio, t.nombre_trimestre, t.anio_mes
+         Hash Key: t.anio, t.nombre_trimestre
+         Hash Key: t.anio
+         Group Key: ()
+         Batches: 1  Memory Usage: 56kB
+         Buffers: shared hit=6 read=1300
+         ->  Hash Join  (cost=81.05..14744.37 rows=71590 width=26) (actual time=5.675..35.716 rows=84508 loops=1)
+               Hash Cond: (f.tiempo_key = t.tiempo_key)
+               Buffers: shared hit=6 read=1300
+               ->  Bitmap Heap Scan on fact_checkin f  (cost=30.15..14505.00 rows=71590 width=12) (actual time=3.406..17.658 rows=84508 loops=1)
+                     Recheck Cond: ((tiempo_key >= 20260101) AND (tiempo_key <= 20260331))
+                     Rows Removed by Index Recheck: 11502
+                     Heap Blocks: lossy=1280
+                     Buffers: shared hit=6 read=1282
+                     ->  Bitmap Index Scan on idx_fact_checkin_tiempo_brin  (cost=0.00..12.26 rows=76190 width=0) (actual time=0.066..0.066 rows=12800 loops=1)
+                           Index Cond: ((tiempo_key >= 20260101) AND (tiempo_key <= 20260331))
+                           Buffers: shared hit=6 read=2
+               ->  Hash  (cost=32.62..32.62 rows=1462 width=22) (actual time=2.256..2.256 rows=1462 loops=1)
+                     Buckets: 2048  Batches: 1  Memory Usage: 96kB
+                     Buffers: shared read=18
+                     ->  Seq Scan on dim_tiempo t  (cost=0.00..32.62 rows=1462 width=22) (actual time=0.892..2.115 rows=1462 loops=1)
+                           Buffers: shared read=18
+ Planning:
+   Buffers: shared hit=344 read=57 dirtied=6
+ Planning Time: 52.389 ms
+ Execution Time: 81.245 ms
+(31 rows)
+
+
+========================================================================
+Q2: Top 10 empresas por check-ins aprobados en junio 2026
+========================================================================
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=14180.27..14180.29 rows=10 width=89) (actual time=25.252..25.254 rows=10 loops=1)
+   Buffers: shared hit=7 read=642
+   ->  Sort  (cost=14180.27..14180.77 rows=201 width=89) (actual time=25.251..25.253 rows=10 loops=1)
+         Sort Key: (sum(f.es_aprobado)) DESC
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=7 read=642
+         ->  HashAggregate  (cost=14173.41..14175.92 rows=201 width=89) (actual time=25.168..25.208 rows=200 loops=1)
+               Group Key: e.nombre_comercial, e.pais, e.rango_tamano
+               Batches: 1  Memory Usage: 160kB
+               Buffers: shared hit=4 read=642
+               ->  Hash Join  (cost=26.09..13845.29 rows=21875 width=49) (actual time=4.814..17.727 rows=28169 loops=1)
+                     Hash Cond: (f.empresa_key = e.empresa_key)
+                     Buffers: shared hit=4 read=642
+                     ->  Bitmap Heap Scan on fact_checkin f  (cost=17.56..13778.13 rows=21875 width=12) (actual time=4.105..11.741 rows=28169 loops=1)
+                           Recheck Cond: ((tiempo_key >= 20260601) AND (tiempo_key <= 20260630))
+                           Rows Removed by Index Recheck: 19835
+                           Heap Blocks: lossy=640
+                           Buffers: shared hit=2 read=640
+                           ->  Bitmap Index Scan on idx_fact_checkin_tiempo_brin  (cost=0.00..12.10 rows=28571 width=0) (actual time=0.030..0.030 rows=6400 loops=1)
+                                 Index Cond: ((tiempo_key >= 20260601) AND (tiempo_key <= 20260630))
+                                 Buffers: shared hit=2
+                     ->  Hash  (cost=6.01..6.01 rows=201 width=45) (actual time=0.698..0.698 rows=201 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 24kB
+                           Buffers: shared hit=2 read=2
+                           ->  Seq Scan on dim_empresa e  (cost=0.00..6.01 rows=201 width=45) (actual time=0.007..0.672 rows=201 loops=1)
+                                 Buffers: shared hit=2 read=2
+ Planning:
+   Buffers: shared hit=108 read=17 dirtied=2
+ Planning Time: 8.329 ms
+ Execution Time: 25.305 ms
+(30 rows)
+
+
+========================================================================
+Q3: Pagos a partners en Guayaquil (segundo trimestre 2026)
+========================================================================
+                                                                              QUERY PLAN                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=14993.85..14993.89 rows=15 width=70) (actual time=23.358..23.360 rows=15 loops=1)
+   Buffers: shared hit=901 read=542
+   ->  Sort  (cost=14993.85..14994.15 rows=119 width=70) (actual time=23.358..23.359 rows=15 loops=1)
+         Sort Key: (sum(f.importe_partner_usd)) DESC
+         Sort Method: top-N heapsort  Memory: 28kB
+         Buffers: shared hit=901 read=542
+         ->  HashAggregate  (cost=14989.44..14990.93 rows=119 width=70) (actual time=23.280..23.303 rows=133 loops=1)
+               Group Key: s.tipo_partner, s.nombre_partner
+               Batches: 1  Memory Usage: 96kB
+               Buffers: shared hit=898 read=542
+               ->  Hash Join  (cost=69.14..14899.88 rows=8956 width=36) (actual time=2.525..21.153 rows=9355 loops=1)
+                     Hash Cond: (f.sede_key = s.sede_key)
+                     Buffers: shared hit=898 read=542
+                     ->  Bitmap Heap Scan on fact_checkin f  (cost=32.51..14650.22 rows=80871 width=10) (actual time=0.531..13.156 rows=85446 loops=1)
+                           Recheck Cond: ((tiempo_key >= 20260401) AND (tiempo_key <= 20260630))
+                           Rows Removed by Index Recheck: 20163
+                           Heap Blocks: lossy=1408
+                           Buffers: shared hit=898 read=512
+                           ->  Bitmap Index Scan on idx_fact_checkin_tiempo_brin  (cost=0.00..12.29 rows=85714 width=0) (actual time=0.039..0.039 rows=14080 loops=1)
+                                 Index Cond: ((tiempo_key >= 20260401) AND (tiempo_key <= 20260630))
+                                 Buffers: shared hit=2
+                     ->  Hash  (cost=34.97..34.97 rows=133 width=34) (actual time=1.698..1.698 rows=133 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 18kB
+                           Buffers: shared read=30
+                           ->  Bitmap Heap Scan on dim_sede s  (cost=5.31..34.97 rows=133 width=34) (actual time=0.485..1.677 rows=133 loops=1)
+                                 Recheck Cond: ((ciudad)::text = 'Guayaquil'::text)
+                                 Heap Blocks: exact=28
+                                 Buffers: shared read=30
+                                 ->  Bitmap Index Scan on idx_dim_sede_ciudad  (cost=0.00..5.27 rows=133 width=0) (actual time=0.036..0.036 rows=133 loops=1)
+                                       Index Cond: ((ciudad)::text = 'Guayaquil'::text)
+                                       Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=88 read=18 dirtied=4
+ Planning Time: 12.292 ms
+ Execution Time: 23.418 ms
+(35 rows)
+
+
+========================================================================
+Q4: Ocupacion y cancelacion de clases de Spinning (primer trimestre 2026)
+========================================================================
+                                                                                 QUERY PLAN                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=546.25..546.28 rows=10 width=116) (actual time=11.511..11.512 rows=9 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=29 read=182
+   ->  HashAggregate  (cost=545.89..546.09 rows=10 width=116) (actual time=11.498..11.505 rows=9 loops=1)
+         Group Key: a.categoria, s.ciudad
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=29 read=182
+         ->  Hash Join  (cost=56.59..535.97 rows=567 width=42) (actual time=1.240..11.289 rows=618 loops=1)
+               Hash Cond: (f.sede_key = s.sede_key)
+               Buffers: shared hit=29 read=182
+               ->  Hash Join  (cost=1.57..479.45 rows=567 width=38) (actual time=1.052..10.997 rows=618 loops=1)
+                     Hash Cond: (f.actividad_key = a.actividad_key)
+                     Buffers: shared hit=1 read=182
+                     ->  Index Scan using idx_fact_reserva_tiempo on fact_reserva f  (cost=0.29..440.59 rows=11915 width=22) (actual time=1.030..10.135 rows=12676 loops=1)
+                           Index Cond: ((tiempo_key >= 20260101) AND (tiempo_key <= 20260331))
+                           Buffers: shared read=182
+                     ->  Hash  (cost=1.26..1.26 rows=1 width=24) (actual time=0.011..0.012 rows=1 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=1
+                           ->  Seq Scan on dim_actividad a  (cost=0.00..1.26 rows=1 width=24) (actual time=0.008..0.009 rows=1 loops=1)
+                                 Filter: ((nombre_actividad)::text = 'Spinning'::text)
+                                 Rows Removed by Filter: 20
+                                 Buffers: shared hit=1
+               ->  Hash  (cost=40.01..40.01 rows=1201 width=12) (actual time=0.182..0.182 rows=1201 loops=1)
+                     Buckets: 2048  Batches: 1  Memory Usage: 71kB
+                     Buffers: shared hit=28
+                     ->  Seq Scan on dim_sede s  (cost=0.00..40.01 rows=1201 width=12) (actual time=0.005..0.089 rows=1201 loops=1)
+                           Buffers: shared hit=28
+ Planning:
+   Buffers: shared hit=177 read=17 dirtied=2
+ Planning Time: 19.800 ms
+ Execution Time: 11.577 ms
+(33 rows)
+
+
+========================================================================
+Q5: Ingresos por plan en junio 2026 (usuario + subsidio empresa)
+========================================================================
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=8126.13..8126.14 rows=6 width=121) (actual time=13.720..13.720 rows=5 loops=1)
+   Sort Key: p.nivel
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=1 read=226
+   ->  HashAggregate  (cost=8125.95..8126.05 rows=6 width=121) (actual time=13.712..13.714 rows=5 loops=1)
+         Group Key: p.nivel, p.nombre
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=1 read=226
+         ->  Hash Join  (cost=196.14..7882.52 rows=13910 width=29) (actual time=3.965..10.107 rows=16901 loops=1)
+               Hash Cond: (f.plan_key = p.plan_key)
+               Buffers: shared hit=1 read=226
+               ->  Bitmap Heap Scan on fact_cobro f  (cost=195.00..7819.08 rows=13910 width=24) (actual time=3.945..6.968 rows=16901 loops=1)
+                     Recheck Cond: ((tiempo_key >= 20260601) AND (tiempo_key <= 20260630))
+                     Heap Blocks: exact=208
+                     Buffers: shared read=226
+                     ->  Bitmap Index Scan on idx_fact_cobro_tiempo_plan  (cost=0.00..191.53 rows=13910 width=0) (actual time=3.386..3.386 rows=16901 loops=1)
+                           Index Cond: ((tiempo_key >= 20260601) AND (tiempo_key <= 20260630))
+                           Buffers: shared read=18
+               ->  Hash  (cost=1.06..1.06 rows=6 width=13) (actual time=0.014..0.014 rows=6 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on dim_plan p  (cost=0.00..1.06 rows=6 width=13) (actual time=0.008..0.009 rows=6 loops=1)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=161 read=14 dirtied=3
+ Planning Time: 14.548 ms
+ Execution Time: 13.750 ms
+(27 rows)
+
