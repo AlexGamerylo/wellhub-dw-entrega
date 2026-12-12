@@ -31,3 +31,13 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Captura: pendientes las capturas de consola para el documento APA (`ROLLUP`, lista de FK e índices, `EXPLAIN` antes/después y *partition pruning*); planes completos guardados en `02-dw/evidencias/`.
 - Aprendí: la diferencia entre `ANALYZE` (actualizar estadísticas del optimizador) y `EXPLAIN (ANALYZE, BUFFERS)` (medir plan, bloques y tiempo real), por qué BRIN pesa `24 kB` frente a `19 MB` de un B-tree cuando las filas están ordenadas por fecha, cómo el particionamiento por rango cumple completitud, disyunción y reconstrucción, y por qué el respaldo del DW sigue siendo necesario para no perder el histórico SCD tipo 2.
 - Siguiente: tomar las cuatro capturas de consola para `05-documentacion/capturas/allan/`, abrir el Pull Request hacia `main` y redactar mi sección del documento general y mi bitácora final en formato APA 7 (Semana 4).
+
+## 2026-12-11 (viernes) · 2 h
+
+- Hice: tomé las cinco capturas de consola faltantes en PNG (`dim_tiempo_rollup.png`, `fk_e_indices.png`, `explain_antes_q3.png`, `explain_despues_q3.png` y `partition_pruning.png`), completando las siete figuras en `05-documentacion/capturas/allan/`. Redacté y armé en formato APA 7 mis dos entregables finales de documentación usando las plantillas oficiales con la portada completa (docente Shirley Guisella Coque Villegas): mi sección del documento general (`05-documentacion/secciones/03_04_dw_Becerra.docx`, 11 páginas con 2 tablas APA y 7 figuras) y mi bitácora técnica final (`05-documentacion/bitacoras/Bitacora_Becerra_Allan.docx` y `.pdf`, con 5 figuras y consulta SQL optimizada).
+- Problema: las capturas de consola guardadas originalmente como JPG no eran reconocidas por el lector de imágenes de los documentos Word al incrustarlas.
+- Solución: convertí las cinco capturas a formato PNG estándar, verifiqué ambos documentos `.docx` con todas sus figuras incrustadas y exporté la bitácora final a PDF.
+- Commit: `1c61855` "agrega seccion del documento bitacora final y capturas en apa"
+- Captura: `dim_tiempo_rollup.png`, `fk_e_indices.png`, `explain_antes_q3.png`, `explain_despues_q3.png`, `partition_pruning.png`.
+- Aprendí: cómo estructurar la documentación técnica y la bitácora individual en normas APA 7 (tablas solo con bordes horizontales, figuras numeradas citadas en el texto, citas de Inmon, Kimball, Connolly y Coronel, y redacción directa basada en evidencias reales).
+- Siguiente: abrir el Pull Request en GitHub desde `allan-becerra` hacia `main` para integrar todas mis entregas (modelo, scripts `01` a `09`, evidencias, respaldo, sección del documento y bitácora final) y esperar el ETL real de Bryan para repetir las mediciones sobre datos definitivos si se requiere.
