@@ -4,7 +4,9 @@ CREATE OR REPLACE FUNCTION etl.cargar_fact_checkin()
 RETURNS BIGINT LANGUAGE plpgsql AS $$
 DECLARE n BIGINT;
 BEGIN
-    INSERT INTO dw.fact_checkin AS d (tiempo_key, usuario_key, empresa_key, contrato_key, plan_key, sede_key, estado_checkin_key, checkin_id, hora, cantidad, es_aprobado, distancia_sede_m, minutos_confirmacion, tarifa_aplicada_usd, importe_partner_usd)
+    -- Validar el grano antes de modificar particiones. Una sola lectura del lote.
+    CREATE TEMP TABLE lote_checkin (LIKE dw.fact_checkin, PRIMARY KEY (checkin_id)) ON COMMIT DROP;
+    INSERT INTO pg_temp.lote_checkin (tiempo_key, usuario_key, empresa_key, contrato_key, plan_key, sede_key, estado_checkin_key, checkin_id, hora, cantidad, es_aprobado, distancia_sede_m, minutos_confirmacion, tarifa_aplicada_usd, importe_partner_usd)
     SELECT COALESCE(tiempo.tiempo_key,-1), COALESCE(usuario.usuario_key,-1),
         COALESCE(empresa.empresa_key,-1), COALESCE(contrato.contrato_key,-1),
         COALESCE(plan.plan_key,-1), COALESCE(sede.sede_key,-1), COALESCE(e.estado_checkin_key,-1),
@@ -22,9 +24,16 @@ BEGIN
     LEFT JOIN dw.dim_plan plan ON plan.plan_id = su.plan_id::uuid AND c.fecha_local BETWEEN plan.fecha_inicio AND plan.fecha_fin
     LEFT JOIN dw.dim_sede sede ON sede.sede_id = c.sede_id AND c.fecha_local BETWEEN sede.fecha_inicio AND sede.fecha_fin
     LEFT JOIN dw.dim_estado_checkin e ON e.estado=c.estado AND e.metodo_validacion=c.metodo_validacion
-        AND e.con_reserva = CASE WHEN c.reserva_id IS NOT NULL THEN 'Sí' ELSE 'No' END
-    ON CONFLICT (checkin_id) DO UPDATE SET
-        tiempo_key=EXCLUDED.tiempo_key,
+        AND e.con_reserva = CASE WHEN c.reserva_id IS NOT NULL THEN 'Sí' ELSE 'No' END;
+
+    -- Serializar escrituras sin impedir las consultas del dashboard.
+    LOCK TABLE dw.fact_checkin IN SHARE ROW EXCLUSIVE MODE;
+    DELETE FROM dw.fact_checkin d USING pg_temp.lote_checkin l
+    WHERE d.checkin_id = l.checkin_id AND d.tiempo_key <> l.tiempo_key;
+
+    INSERT INTO dw.fact_checkin AS d (tiempo_key, usuario_key, empresa_key, contrato_key, plan_key, sede_key, estado_checkin_key, checkin_id, hora, cantidad, es_aprobado, distancia_sede_m, minutos_confirmacion, tarifa_aplicada_usd, importe_partner_usd)
+    SELECT tiempo_key, usuario_key, empresa_key, contrato_key, plan_key, sede_key, estado_checkin_key, checkin_id, hora, cantidad, es_aprobado, distancia_sede_m, minutos_confirmacion, tarifa_aplicada_usd, importe_partner_usd FROM pg_temp.lote_checkin
+    ON CONFLICT (checkin_id, tiempo_key) DO UPDATE SET
         usuario_key=EXCLUDED.usuario_key,
         empresa_key=EXCLUDED.empresa_key,
         contrato_key=EXCLUDED.contrato_key,
@@ -41,6 +50,7 @@ BEGIN
     WHERE (d.tiempo_key, d.usuario_key, d.empresa_key, d.contrato_key, d.plan_key, d.sede_key, d.estado_checkin_key, d.hora, d.cantidad, d.es_aprobado, d.distancia_sede_m, d.minutos_confirmacion, d.tarifa_aplicada_usd, d.importe_partner_usd)
         IS DISTINCT FROM (EXCLUDED.tiempo_key, EXCLUDED.usuario_key, EXCLUDED.empresa_key, EXCLUDED.contrato_key, EXCLUDED.plan_key, EXCLUDED.sede_key, EXCLUDED.estado_checkin_key, EXCLUDED.hora, EXCLUDED.cantidad, EXCLUDED.es_aprobado, EXCLUDED.distancia_sede_m, EXCLUDED.minutos_confirmacion, EXCLUDED.tarifa_aplicada_usd, EXCLUDED.importe_partner_usd);
     GET DIAGNOSTICS n=ROW_COUNT;
+    DROP TABLE pg_temp.lote_checkin;
     -- Un check-in previamente cargado puede reclasificarse si llega el original tardío.
     DELETE FROM dw.fact_checkin d USING staging.v_checkin_clasificado c
     WHERE c.es_reintento AND d.checkin_id=c.checkin_id::uuid;

@@ -39,3 +39,13 @@ Ejecutadas con PDI 9.4 y PostgreSQL 18.4 en una instancia separada, con el model
 - Un directorio inexistente de fuentes externas hizo fallar el job y dejó una ejecución FALLIDA.
 - La conciliación de los 3 cobros del lote incremental dio USD 75,00 en origen y destino, con cero diferencias.
 - Las muestras no cubren el catálogo de actividades ni todas las vigencias o monedas. En el lote de prueba quedaron 41 visitas sin tarifa y 99 996 reservas con una clave desconocida. Validar de nuevo con el DDL de Allan, el usuario ETL y las fuentes definitivas antes de usar los KPI.
+
+## Recarga de check-ins
+
+En integración, aplicar el particionado de Allan antes de instalar la función de 06_hechos.sql. La clave física es (checkin_id, tiempo_key). El ETL exige un solo registro por checkin_id en el lote y reemplaza la fecha anterior dentro de la misma transacción. Las escrituras se serializan hasta el commit. El rol necesita permiso TEMP en la base y SELECT, INSERT, UPDATE y DELETE en el hecho.
+
+En una base de desarrollo vacía con el calendario 2024–2027, el miembro -1 y staging instalado, ejecutar desde 03-etl/:
+
+    psql -v ON_ERROR_STOP=1 -d wellhub_dw_prueba -f dev/probar_particiones.sql
+
+La prueba revierte sus datos y comprueba recarga, corrección de fecha, paso por la partición por defecto y recuperación ante una tarifa inválida.
