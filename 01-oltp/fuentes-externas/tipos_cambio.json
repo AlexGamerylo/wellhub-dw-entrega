@@ -1,0 +1,722 @@
+[
+  {
+    "anio_mes": "2024-01",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.20382378
+  },
+  {
+    "anio_mes": "2024-01",
+    "moneda": "COP",
+    "usd_por_unidad": 0.000255
+  },
+  {
+    "anio_mes": "2024-01",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05858216
+  },
+  {
+    "anio_mes": "2024-01",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.2676987
+  },
+  {
+    "anio_mes": "2024-02",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.20150125
+  },
+  {
+    "anio_mes": "2024-02",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00025439
+  },
+  {
+    "anio_mes": "2024-02",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05850069
+  },
+  {
+    "anio_mes": "2024-02",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26109283
+  },
+  {
+    "anio_mes": "2024-03",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.20070365
+  },
+  {
+    "anio_mes": "2024-03",
+    "moneda": "COP",
+    "usd_por_unidad": 0.0002562
+  },
+  {
+    "anio_mes": "2024-03",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05955788
+  },
+  {
+    "anio_mes": "2024-03",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26920748
+  },
+  {
+    "anio_mes": "2024-04",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.19514051
+  },
+  {
+    "anio_mes": "2024-04",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00025868
+  },
+  {
+    "anio_mes": "2024-04",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05951134
+  },
+  {
+    "anio_mes": "2024-04",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26911934
+  },
+  {
+    "anio_mes": "2024-05",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.19475023
+  },
+  {
+    "anio_mes": "2024-05",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00025837
+  },
+  {
+    "anio_mes": "2024-05",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05952179
+  },
+  {
+    "anio_mes": "2024-05",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26785053
+  },
+  {
+    "anio_mes": "2024-06",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.1862573
+  },
+  {
+    "anio_mes": "2024-06",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00024731
+  },
+  {
+    "anio_mes": "2024-06",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.0551351
+  },
+  {
+    "anio_mes": "2024-06",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26425989
+  },
+  {
+    "anio_mes": "2024-07",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.18057196
+  },
+  {
+    "anio_mes": "2024-07",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00024793
+  },
+  {
+    "anio_mes": "2024-07",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05528723
+  },
+  {
+    "anio_mes": "2024-07",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26575207
+  },
+  {
+    "anio_mes": "2024-08",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.17972
+  },
+  {
+    "anio_mes": "2024-08",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00024584
+  },
+  {
+    "anio_mes": "2024-08",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05234823
+  },
+  {
+    "anio_mes": "2024-08",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26728875
+  },
+  {
+    "anio_mes": "2024-09",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.18034532
+  },
+  {
+    "anio_mes": "2024-09",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00023878
+  },
+  {
+    "anio_mes": "2024-09",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05101301
+  },
+  {
+    "anio_mes": "2024-09",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26535868
+  },
+  {
+    "anio_mes": "2024-10",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.17843946
+  },
+  {
+    "anio_mes": "2024-10",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00023487
+  },
+  {
+    "anio_mes": "2024-10",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05085289
+  },
+  {
+    "anio_mes": "2024-10",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26653383
+  },
+  {
+    "anio_mes": "2024-11",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.1724336
+  },
+  {
+    "anio_mes": "2024-11",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00022669
+  },
+  {
+    "anio_mes": "2024-11",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.04924781
+  },
+  {
+    "anio_mes": "2024-11",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26441214
+  },
+  {
+    "anio_mes": "2024-12",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.1641593
+  },
+  {
+    "anio_mes": "2024-12",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00022782
+  },
+  {
+    "anio_mes": "2024-12",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.04938881
+  },
+  {
+    "anio_mes": "2024-12",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26773011
+  },
+  {
+    "anio_mes": "2025-01",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.16542395
+  },
+  {
+    "anio_mes": "2025-01",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00023215
+  },
+  {
+    "anio_mes": "2025-01",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.04862109
+  },
+  {
+    "anio_mes": "2025-01",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.26664436
+  },
+  {
+    "anio_mes": "2025-02",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.17328434
+  },
+  {
+    "anio_mes": "2025-02",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00024189
+  },
+  {
+    "anio_mes": "2025-02",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.04882588
+  },
+  {
+    "anio_mes": "2025-02",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.27023803
+  },
+  {
+    "anio_mes": "2025-03",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.17337121
+  },
+  {
+    "anio_mes": "2025-03",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00024168
+  },
+  {
+    "anio_mes": "2025-03",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.04940272
+  },
+  {
+    "anio_mes": "2025-03",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.27376567
+  },
+  {
+    "anio_mes": "2025-04",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.17289854
+  },
+  {
+    "anio_mes": "2025-04",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00023387
+  },
+  {
+    "anio_mes": "2025-04",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.04986783
+  },
+  {
+    "anio_mes": "2025-04",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.27011486
+  },
+  {
+    "anio_mes": "2025-05",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.17636169
+  },
+  {
+    "anio_mes": "2025-05",
+    "moneda": "COP",
+    "usd_por_unidad": 0.0002378
+  },
+  {
+    "anio_mes": "2025-05",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05139636
+  },
+  {
+    "anio_mes": "2025-05",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.2730092
+  },
+  {
+    "anio_mes": "2025-06",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.18009126
+  },
+  {
+    "anio_mes": "2025-06",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00024316
+  },
+  {
+    "anio_mes": "2025-06",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05249027
+  },
+  {
+    "anio_mes": "2025-06",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.27741403
+  },
+  {
+    "anio_mes": "2025-07",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.18102504
+  },
+  {
+    "anio_mes": "2025-07",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00024689
+  },
+  {
+    "anio_mes": "2025-07",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.0535039
+  },
+  {
+    "anio_mes": "2025-07",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.28123117
+  },
+  {
+    "anio_mes": "2025-08",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.18324554
+  },
+  {
+    "anio_mes": "2025-08",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00024674
+  },
+  {
+    "anio_mes": "2025-08",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05341063
+  },
+  {
+    "anio_mes": "2025-08",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.28218821
+  },
+  {
+    "anio_mes": "2025-09",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.18614012
+  },
+  {
+    "anio_mes": "2025-09",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00025492
+  },
+  {
+    "anio_mes": "2025-09",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.0540365
+  },
+  {
+    "anio_mes": "2025-09",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.28538788
+  },
+  {
+    "anio_mes": "2025-10",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.18569186
+  },
+  {
+    "anio_mes": "2025-10",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00025746
+  },
+  {
+    "anio_mes": "2025-10",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05427292
+  },
+  {
+    "anio_mes": "2025-10",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.2924759
+  },
+  {
+    "anio_mes": "2025-11",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.18714399
+  },
+  {
+    "anio_mes": "2025-11",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00026448
+  },
+  {
+    "anio_mes": "2025-11",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05424818
+  },
+  {
+    "anio_mes": "2025-11",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29632171
+  },
+  {
+    "anio_mes": "2025-12",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.18332917
+  },
+  {
+    "anio_mes": "2025-12",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00026321
+  },
+  {
+    "anio_mes": "2025-12",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05533162
+  },
+  {
+    "anio_mes": "2025-12",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29700039
+  },
+  {
+    "anio_mes": "2026-01",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.18675106
+  },
+  {
+    "anio_mes": "2026-01",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00027021
+  },
+  {
+    "anio_mes": "2026-01",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05651862
+  },
+  {
+    "anio_mes": "2026-01",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29772097
+  },
+  {
+    "anio_mes": "2026-02",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.19201583
+  },
+  {
+    "anio_mes": "2026-02",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00027163
+  },
+  {
+    "anio_mes": "2026-02",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05799106
+  },
+  {
+    "anio_mes": "2026-02",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29771626
+  },
+  {
+    "anio_mes": "2026-03",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.19113171
+  },
+  {
+    "anio_mes": "2026-03",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00026885
+  },
+  {
+    "anio_mes": "2026-03",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.0562916
+  },
+  {
+    "anio_mes": "2026-03",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29035324
+  },
+  {
+    "anio_mes": "2026-04",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.1982061
+  },
+  {
+    "anio_mes": "2026-04",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00027639
+  },
+  {
+    "anio_mes": "2026-04",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05722609
+  },
+  {
+    "anio_mes": "2026-04",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29042217
+  },
+  {
+    "anio_mes": "2026-05",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.2005482
+  },
+  {
+    "anio_mes": "2026-05",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00026886
+  },
+  {
+    "anio_mes": "2026-05",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05770368
+  },
+  {
+    "anio_mes": "2026-05",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.2904217
+  },
+  {
+    "anio_mes": "2026-06",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.19517338
+  },
+  {
+    "anio_mes": "2026-06",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00028553
+  },
+  {
+    "anio_mes": "2026-06",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05755725
+  },
+  {
+    "anio_mes": "2026-06",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29353084
+  },
+  {
+    "anio_mes": "2026-07",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.19533798
+  },
+  {
+    "anio_mes": "2026-07",
+    "moneda": "COP",
+    "usd_por_unidad": 0.0003062
+  },
+  {
+    "anio_mes": "2026-07",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05723238
+  },
+  {
+    "anio_mes": "2026-07",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29407985
+  },
+  {
+    "anio_mes": "2026-08",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.19429092
+  },
+  {
+    "anio_mes": "2026-08",
+    "moneda": "COP",
+    "usd_por_unidad": 0.0003195
+  },
+  {
+    "anio_mes": "2026-08",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05855879
+  },
+  {
+    "anio_mes": "2026-08",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29717114
+  },
+  {
+    "anio_mes": "2026-09",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.194551
+  },
+  {
+    "anio_mes": "2026-09",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00031457
+  },
+  {
+    "anio_mes": "2026-09",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05809273
+  },
+  {
+    "anio_mes": "2026-09",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29621064
+  },
+  {
+    "anio_mes": "2026-10",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.19547121
+  },
+  {
+    "anio_mes": "2026-10",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00031239
+  },
+  {
+    "anio_mes": "2026-10",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05427095
+  },
+  {
+    "anio_mes": "2026-10",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29058909
+  },
+  {
+    "anio_mes": "2026-11",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.17691302
+  },
+  {
+    "anio_mes": "2026-11",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00029829
+  },
+  {
+    "anio_mes": "2026-11",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05289422
+  },
+  {
+    "anio_mes": "2026-11",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.29059684
+  },
+  {
+    "anio_mes": "2026-12",
+    "moneda": "BRL",
+    "usd_por_unidad": 0.17627185
+  },
+  {
+    "anio_mes": "2026-12",
+    "moneda": "COP",
+    "usd_por_unidad": 0.00028544
+  },
+  {
+    "anio_mes": "2026-12",
+    "moneda": "MXN",
+    "usd_por_unidad": 0.05055859
+  },
+  {
+    "anio_mes": "2026-12",
+    "moneda": "PEN",
+    "usd_por_unidad": 0.28791999
+  }
+]
