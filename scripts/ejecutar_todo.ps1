@@ -56,8 +56,12 @@ if ($Etapas -contains 'oltp') {
     if ($existe -eq '1') {
         Write-Host '  La base wellhub ya existe: se deja como esta.' -ForegroundColor Yellow
     } else {
+        # Historia 2024-2026 con volumen (generador), revision 3FN, calidad y rol de lectura del ETL
         Invoke-Consulta 'postgres' 'CREATE DATABASE wellhub' | Out-Null
-        Invoke-Psql 'wellhub' (Get-Archivo '01-oltp/base/00_crear_todo.sql')
+        Invoke-Psql 'wellhub' (Get-Archivo '01-oltp/generador/01_carga_inicial.sql')
+        Invoke-Psql 'wellhub' (Get-Archivo '01-oltp/sql/01_revision_3fn.sql')
+        Invoke-Psql 'wellhub' (Get-Archivo '01-oltp/sql/03_calidad.sql')
+        Invoke-Psql 'wellhub' (Get-Archivo '01-oltp/sql/04_roles_oltp.sql')
     }
 }
 
@@ -83,7 +87,7 @@ if ($Etapas -contains 'etl') {
     if (-not $Kitchen -or -not (Test-Path $Kitchen)) {
         throw 'No encuentro kitchen.bat. Pasa -Kitchen C:\ruta\data-integration\Kitchen.bat o define la variable KITCHEN.'
     }
-    if (-not $FuentesDir) { $FuentesDir = Join-Path $raiz '03-etl/dev/fuentes' }
+    if (-not $FuentesDir) { $FuentesDir = Join-Path $raiz '01-oltp/fuentes-externas' }
     $job = Get-Archivo '03-etl/pentaho/job_principal.kjb'
     Write-Host "  Kitchen job_principal.kjb (MODO=$Modo)" -ForegroundColor DarkGray
     & $Kitchen "/file:$job" "/param:MODO=$Modo" "/param:FUENTES_DIR=$FuentesDir" /level:Basic
