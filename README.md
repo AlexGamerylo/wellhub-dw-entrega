@@ -41,18 +41,31 @@ por una aplicación web con dashboards de indicadores.
 
 ## Ejecución
 
-> Completar en la semana 4 con los comandos finales probados.
+Todo se crea en orden con un solo script, desde la raíz del repositorio. Tarda unos 15 minutos.
 
-1. **Base origen.** Crear la base `wellhub`, ejecutar `01-oltp/base/00_crear_todo.sql`, el
-   generador de `01-oltp/generador/` y `01-oltp/sql/04_roles_oltp.sql`.
-2. **Data Warehouse.** Ejecutar en orden los scripts de `02-dw/sql/`.
-3. **ETL.** Abrir `03-etl/pentaho/job_principal.kjb` en Spoon, configurar las conexiones según
-   `03-etl/README.md` y ejecutar.
-4. **Histórico.** Ejecutar `01-oltp/sql/05_cambios_para_historico.sql` y volver a ejecutar el job.
-5. **Aplicación.** Crear el esquema `bi` (`04-app/sql/`), copiar `04-app/.env.example` como `.env`
-   y seguir `04-app/README.md`.
+1. Copiar `04-app/.env.example` como `04-app/.env` y poner las claves de PostgreSQL, del ETL
+   (`ETL_PASSWORD`) y de la app (`DB_PASSWORD`).
+2. En el `kettle.properties` del usuario (carpeta `.kettle/`), poner `DB_PASS` con la misma
+   clave del ETL.
+3. Ejecutar:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts/ejecutar_todo.ps1 -Kitchen C:\Pentaho\data-integration\Kitchen.bat
+   ```
+   - **OLTP:** crea `wellhub` con el generador (2024 a noviembre de 2026), la revisión 3FN, la
+     calidad y los roles.
+   - **DW:** crea `wellhub_dw` con los scripts de `02-dw/sql/` (incluye el particionado).
+   - **ETL:** corre `03-etl/pentaho/job_principal.kjb` en modo FULL y sus validaciones.
+   - **App:** crea el esquema `bi` y refresca las vistas materializadas.
+4. **Histórico (SCD 2):** aplicar los cambios de diciembre y correr el job en modo incremental:
+   ```powershell
+   psql -U postgres -d wellhub -f 01-oltp/sql/05_cambios_para_historico.sql
+   powershell -ExecutionPolicy Bypass -File scripts/ejecutar_todo.ps1 -Etapas etl,app -Modo INCREMENTAL -Kitchen C:\Pentaho\data-integration\Kitchen.bat
+   ```
+5. **Aplicación:** en `04-app/api` y en `04-app/web`, `npm install` y `npm run dev`. La web queda
+   en `http://localhost:5173` y la API en `http://localhost:3001` (detalles en `04-app/README.md`).
 
-También se puede ejecutar todo con `scripts/ejecutar_todo.ps1`.
+Resultado de la prueba completa: 1 030 000 check-ins, 609 900 cobros y 154 500 reservas en el DW,
+sin claves desconocidas y con los montos de usuario iguales en el origen y en el DW.
 
 ## Estructura
 
