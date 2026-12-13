@@ -112,7 +112,7 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Siguiente: tomar las capturas y hacer la prueba completa cuando estén en `main` las partes de
   Mateo, Allan y Bryan.
 
-## 2026-12-13 (domingo) · [horas por completar]
+## 2026-12-13 (domingo) · 1 h
 
 **Revisión e integración**
 
@@ -138,5 +138,9 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
   le quita a PUBLIC el permiso de crearlas.
 - Solución: le di ese permiso al rol del ETL.
 - Commit: `fd72b49` "da permiso de tablas temporales al rol del etl"
+- Hice: apliqué `05_cambios_para_historico.sql` de Mateo y corrí el job en modo incremental.
+  Cargó solo los 30 000 check-ins de diciembre, y los planes GOLD y DIAMOND y los 30 usuarios
+  suspendidos quedaron con dos versiones (SCD 2). Completé los pasos de ejecución en
+  `entrega/README_ENTREGA.md`.
 - Aprendí: que una parte funcione sola no quiere decir que funcione junta. Cada uno probó con su
   base, y los errores aparecieron recién al unir todo.
