@@ -1,0 +1,21 @@
+alias,ciudad,provincia,pais_codigo,pais,region
+Guayaquil,Guayaquil,Guayas,EC,Ecuador,Costa
+guayaquil,Guayaquil,Guayas,EC,Ecuador,Costa
+GYE,Guayaquil,Guayas,EC,Ecuador,Costa
+Guayaquil ,Guayaquil,Guayas,EC,Ecuador,Costa
+Samborondón,Samborondón,Guayas,EC,Ecuador,Costa
+Samborondon,Samborondón,Guayas,EC,Ecuador,Costa
+Quito,Quito,Pichincha,EC,Ecuador,Sierra
+UIO,Quito,Pichincha,EC,Ecuador,Sierra
+Cuenca,Cuenca,Azuay,EC,Ecuador,Austro
+cuenca,Cuenca,Azuay,EC,Ecuador,Austro
+Manta,Manta,Manabí,EC,Ecuador,Costa
+manta,Manta,Manabí,EC,Ecuador,Costa
+Lima,Lima,Lima,PE,Perú,Perú
+lima,Lima,Lima,PE,Perú,Perú
+Bogotá,Bogotá,Distrito Capital,CO,Colombia,Colombia
+Bogota,Bogotá,Distrito Capital,CO,Colombia,Colombia
+Ciudad de México,Ciudad de México,Ciudad de México,MX,México,México
+CDMX,Ciudad de México,Ciudad de México,MX,México,México
+São Paulo,São Paulo,São Paulo,BR,Brasil,Brasil
+Sao Paulo,São Paulo,São Paulo,BR,Brasil,Brasil

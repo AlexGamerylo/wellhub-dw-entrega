@@ -20,3 +20,5 @@ psql -U postgres -d wellhub -v ON_ERROR_STOP=1 -f 01-oltp/base/00_crear_todo.sql
 ```
 
 Las tablas quedan en el esquema `wellhub`. Para consultarlas: `SET search_path TO wellhub;`.
+
+Para preparar la fuente de Pentaho con la historia de enero de 2024 a noviembre de 2026, seguir la [guía del generador](generador/README.md) en una base vacía. Las [mediciones de calidad](calidad_de_datos.md) corresponden a esa versión antes de aplicar diciembre.
