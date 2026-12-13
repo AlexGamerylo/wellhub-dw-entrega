@@ -6,6 +6,8 @@ sobre la base de prueba (1.000.000 de check-ins, 600.000 cobros, 150.000 reserva
 - `consultas_explain.sql`: las cuatro consultas medidas.
 - `explain_antes.txt`: vistas `bi.vw_*` con `JOIN` a todas las dimensiones.
 - `explain_despues_left_join.txt`: las mismas vistas con `LEFT JOIN` a la clave primaria.
+- `explain_carga_completa.txt`: las mismas consultas sobre la carga completa del ETL, con
+  `fact_checkin` particionada por mes.
 
 ## 1. Join removal en las vistas
 
@@ -43,3 +45,18 @@ filtro de empresa).
 El índice BRIN de `fact_checkin.tiempo_key` (del DW) ya filtra el período: el plan lo usa con un
 *Bitmap Heap Scan*. Lo que queda de tiempo en empresas, partners y planes es el `COUNT(DISTINCT …)`
 de usuarios y sedes sobre unas 340.000 filas.
+
+## 4. Carga completa del ETL
+
+Con la base cargada por el job de Pentaho desde el OLTP generado (1.000.000 de check-ins,
+580.350 cobros, 150.000 reservas) y `fact_checkin` particionada por mes:
+
+| Consulta | Tiempo |
+|---|---:|
+| 1. Cifras del resumen | 517 ms |
+| 2. Partners por país | 207 ms |
+| 3. Check-ins por mes (detalle) | 156 ms |
+| 4. Check-ins por mes (`bi.mv_checkins_mensuales`, 3.150 filas) | 2 ms |
+
+En la consulta 3 el plan lee solo las 12 particiones del período (de diciembre de 2025 a
+noviembre de 2026) y descarta las demás sin abrirlas (*partition pruning*).

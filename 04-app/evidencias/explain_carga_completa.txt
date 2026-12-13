@@ -1,0 +1,227 @@
+=== 1. Cifras del resumen (detalle bi.vw_checkin, últimos 12 meses) ===
+                                                                                          QUERY PLAN                                                                                           
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=60670.54..60670.55 rows=1 width=64) (actual time=517.084..517.089 rows=1 loops=1)
+   Buffers: shared hit=156930
+   ->  Nested Loop Left Join  (cost=3.84..53506.08 rows=409398 width=21) (actual time=0.230..429.852 rows=409398 loops=1)
+         Buffers: shared hit=156930
+         ->  Merge Append  (cost=3.69..43411.73 rows=409398 width=36) (actual time=0.211..281.935 rows=409398 loops=1)
+               Sort Key: f.usuario_key
+               Buffers: shared hit=156906
+               ->  Index Scan using fact_checkin_2025_12_usuario_key_idx on fact_checkin_2025_12 f_1  (cost=0.29..1792.12 rows=22192 width=36) (actual time=0.018..9.665 rows=22192 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=4963
+               ->  Index Scan using fact_checkin_2026_01_usuario_key_idx on fact_checkin_2026_01 f_2  (cost=0.29..4293.75 rows=50698 width=36) (actual time=0.014..32.002 rows=50698 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=22087
+               ->  Index Scan using fact_checkin_2026_02_usuario_key_idx on fact_checkin_2026_02 f_3  (cost=0.29..2426.27 rows=29100 width=36) (actual time=0.021..16.439 rows=29100 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=11145
+               ->  Index Scan using fact_checkin_2026_03_usuario_key_idx on fact_checkin_2026_03 f_4  (cost=0.29..2691.98 rows=32585 width=36) (actual time=0.017..20.244 rows=32585 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=11853
+               ->  Index Scan using fact_checkin_2026_04_usuario_key_idx on fact_checkin_2026_04 f_5  (cost=0.29..2701.49 rows=32463 width=36) (actual time=0.019..17.819 rows=32463 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=12322
+               ->  Index Scan using fact_checkin_2026_05_usuario_key_idx on fact_checkin_2026_05 f_6  (cost=0.29..2736.08 rows=33009 width=36) (actual time=0.018..19.284 rows=33009 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=13322
+               ->  Index Scan using fact_checkin_2026_06_usuario_key_idx on fact_checkin_2026_06 f_7  (cost=0.29..2752.80 rows=33431 width=36) (actual time=0.018..20.210 rows=33431 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=12591
+               ->  Index Scan using fact_checkin_2026_07_usuario_key_idx on fact_checkin_2026_07 f_8  (cost=0.29..2912.73 rows=35022 width=36) (actual time=0.019..19.971 rows=35022 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=13114
+               ->  Index Scan using fact_checkin_2026_08_usuario_key_idx on fact_checkin_2026_08 f_9  (cost=0.29..2869.71 rows=34678 width=36) (actual time=0.018..20.604 rows=34678 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=13741
+               ->  Index Scan using fact_checkin_2026_09_usuario_key_idx on fact_checkin_2026_09 f_10  (cost=0.29..2870.28 rows=34900 width=36) (actual time=0.015..21.142 rows=34900 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=13373
+               ->  Index Scan using fact_checkin_2026_10_usuario_key_idx on fact_checkin_2026_10 f_11  (cost=0.29..3014.89 rows=36131 width=36) (actual time=0.015..20.545 rows=36131 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=13226
+               ->  Index Scan using fact_checkin_2026_11_usuario_key_idx on fact_checkin_2026_11 f_12  (cost=0.29..2964.05 rows=35189 width=36) (actual time=0.015..22.270 rows=35189 loops=1)
+                     Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                     Buffers: shared hit=15169
+         ->  Memoize  (cost=0.15..0.17 rows=1 width=13) (actual time=0.000..0.000 rows=1 loops=409398)
+               Cache Key: f.estado_checkin_key
+               Cache Mode: logical
+               Hits: 409386  Misses: 12  Evictions: 0  Overflows: 0  Memory Usage: 2kB
+               Buffers: shared hit=24
+               ->  Index Scan using dim_estado_checkin_pkey on dim_estado_checkin ec  (cost=0.14..0.16 rows=1 width=13) (actual time=0.002..0.002 rows=1 loops=12)
+                     Index Cond: (estado_checkin_key = f.estado_checkin_key)
+                     Buffers: shared hit=24
+ Planning:
+   Buffers: shared hit=3156
+ Planning Time: 205.602 ms
+ Execution Time: 517.297 ms
+(55 filas)
+
+=== 2. Partners por país (detalle bi.vw_checkin) ===
+                                                                                 QUERY PLAN                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=13138.98..13148.73 rows=36 width=50) (actual time=199.201..206.932 rows=5 loops=1)
+   Group Key: s.pais_codigo, s.pais
+   Buffers: shared hit=5602
+   ->  Gather Merge  (cost=13138.98..13147.38 rows=72 width=50) (actual time=199.191..206.915 rows=15 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=5602
+         ->  Sort  (cost=12138.96..12139.05 rows=36 width=50) (actual time=155.637..155.644 rows=5 loops=3)
+               Sort Key: s.pais_codigo, s.pais
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=5602
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate  (cost=12137.58..12138.03 rows=36 width=50) (actual time=155.565..155.573 rows=5 loops=3)
+                     Group Key: s.pais_codigo, s.pais
+                     Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=5572
+                     Worker 0:  Batches: 1  Memory Usage: 24kB
+                     Worker 1:  Batches: 1  Memory Usage: 24kB
+                     ->  Hash Join  (cost=57.00..10434.60 rows=170298 width=18) (actual time=1.449..92.981 rows=136466 loops=3)
+                           Hash Cond: (f.sede_key = s.sede_key)
+                           Buffers: shared hit=5572
+                           ->  Parallel Append  (cost=0.00..9928.24 rows=170581 width=32) (actual time=0.016..53.400 rows=136466 loops=3)
+                                 Buffers: shared hit=5463
+                                 ->  Parallel Seq Scan on fact_checkin_2026_01 f_2  (cost=0.00..1123.34 rows=29822 width=32) (actual time=0.017..23.029 rows=50698 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=676
+                                 ->  Parallel Seq Scan on fact_checkin_2026_10 f_11  (cost=0.00..800.80 rows=21254 width=32) (actual time=0.013..16.346 rows=36131 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=482
+                                 ->  Parallel Seq Scan on fact_checkin_2026_11 f_12  (cost=0.00..780.49 rows=20699 width=32) (actual time=0.009..11.937 rows=35189 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=470
+                                 ->  Parallel Seq Scan on fact_checkin_2026_07 f_8  (cost=0.00..776.02 rows=20601 width=32) (actual time=0.013..10.230 rows=35022 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=467
+                                 ->  Parallel Seq Scan on fact_checkin_2026_09 f_10  (cost=0.00..773.94 rows=20529 width=32) (actual time=0.005..4.416 rows=11633 loops=3)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=466
+                                 ->  Parallel Seq Scan on fact_checkin_2026_08 f_9  (cost=0.00..768.98 rows=20399 width=32) (actual time=0.006..5.929 rows=17339 loops=2)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=463
+                                 ->  Parallel Seq Scan on fact_checkin_2026_06 f_7  (cost=0.00..740.98 rows=19665 width=32) (actual time=0.003..7.896 rows=33431 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=446
+                                 ->  Parallel Seq Scan on fact_checkin_2026_05 f_6  (cost=0.00..732.26 rows=19417 width=32) (actual time=0.004..6.667 rows=33009 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=441
+                                 ->  Parallel Seq Scan on fact_checkin_2026_03 f_4  (cost=0.00..722.51 rows=19168 width=32) (actual time=0.003..8.396 rows=32585 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=435
+                                 ->  Parallel Seq Scan on fact_checkin_2026_04 f_5  (cost=0.00..719.44 rows=19096 width=32) (actual time=0.005..7.600 rows=32463 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=433
+                                 ->  Parallel Seq Scan on fact_checkin_2026_02 f_3  (cost=0.00..644.76 rows=17118 width=32) (actual time=0.007..9.811 rows=29100 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=388
+                                 ->  Parallel Seq Scan on fact_checkin_2025_12 f_1  (cost=0.00..491.81 rows=13054 width=32) (actual time=0.010..6.469 rows=22192 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=296
+                           ->  Hash  (cost=42.01..42.01 rows=1199 width=14) (actual time=1.401..1.402 rows=1200 loops=3)
+                                 Buckets: 2048  Batches: 1  Memory Usage: 73kB
+                                 Buffers: shared hit=81
+                                 ->  Seq Scan on dim_sede s  (cost=0.00..42.01 rows=1199 width=14) (actual time=0.842..1.173 rows=1200 loops=3)
+                                       Filter: (sede_key > 0)
+                                       Rows Removed by Filter: 1
+                                       Buffers: shared hit=81
+ Planning:
+   Buffers: shared hit=73
+ Planning Time: 3.337 ms
+ Execution Time: 207.121 ms
+(71 filas)
+
+=== 3. Check-ins por mes desde el detalle (sin vista materializada) ===
+                                                                                 QUERY PLAN                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=12300.01..12312.43 rows=49 width=16) (actual time=148.120..155.507 rows=12 loops=1)
+   Group Key: t.anio_mes
+   Buffers: shared hit=5610
+   ->  Gather Merge  (cost=12300.01..12311.45 rows=98 width=16) (actual time=148.114..155.497 rows=15 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=5610
+         ->  Sort  (cost=11299.99..11300.11 rows=49 width=16) (actual time=104.691..104.695 rows=5 loops=3)
+               Sort Key: t.anio_mes
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=5610
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate  (cost=11298.12..11298.61 rows=49 width=16) (actual time=104.632..104.637 rows=5 loops=3)
+                     Group Key: t.anio_mes
+                     Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=5596
+                     Worker 0:  Batches: 1  Memory Usage: 24kB
+                     Worker 1:  Batches: 1  Memory Usage: 24kB
+                     ->  Hash Left Join  (cost=67.90..10445.21 rows=170582 width=10) (actual time=1.604..73.776 rows=136466 loops=3)
+                           Hash Cond: (f.tiempo_key = t.tiempo_key)
+                           Buffers: shared hit=5596
+                           ->  Parallel Append  (cost=0.00..9928.24 rows=170581 width=26) (actual time=0.016..43.130 rows=136466 loops=3)
+                                 Buffers: shared hit=5463
+                                 ->  Parallel Seq Scan on fact_checkin_2026_01 f_2  (cost=0.00..1123.34 rows=29822 width=26) (actual time=0.015..12.074 rows=50698 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=676
+                                 ->  Parallel Seq Scan on fact_checkin_2026_10 f_11  (cost=0.00..800.80 rows=21254 width=26) (actual time=0.010..7.339 rows=36131 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=482
+                                 ->  Parallel Seq Scan on fact_checkin_2026_11 f_12  (cost=0.00..780.49 rows=20699 width=26) (actual time=0.008..6.957 rows=35189 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=470
+                                 ->  Parallel Seq Scan on fact_checkin_2026_07 f_8  (cost=0.00..776.02 rows=20601 width=26) (actual time=0.011..13.569 rows=35022 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=467
+                                 ->  Parallel Seq Scan on fact_checkin_2026_09 f_10  (cost=0.00..773.94 rows=20529 width=26) (actual time=0.006..6.523 rows=34900 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=466
+                                 ->  Parallel Seq Scan on fact_checkin_2026_08 f_9  (cost=0.00..768.98 rows=20399 width=26) (actual time=0.005..2.342 rows=11559 loops=3)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=463
+                                 ->  Parallel Seq Scan on fact_checkin_2026_06 f_7  (cost=0.00..740.98 rows=19665 width=26) (actual time=0.004..4.140 rows=16716 loops=2)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=446
+                                 ->  Parallel Seq Scan on fact_checkin_2026_05 f_6  (cost=0.00..732.26 rows=19417 width=26) (actual time=0.003..11.315 rows=33009 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=441
+                                 ->  Parallel Seq Scan on fact_checkin_2026_03 f_4  (cost=0.00..722.51 rows=19168 width=26) (actual time=0.004..6.831 rows=32585 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=435
+                                 ->  Parallel Seq Scan on fact_checkin_2026_04 f_5  (cost=0.00..719.44 rows=19096 width=26) (actual time=0.005..10.083 rows=32463 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=433
+                                 ->  Parallel Seq Scan on fact_checkin_2026_02 f_3  (cost=0.00..644.76 rows=17118 width=26) (actual time=0.006..8.505 rows=29100 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=388
+                                 ->  Parallel Seq Scan on fact_checkin_2025_12 f_1  (cost=0.00..491.81 rows=13054 width=26) (actual time=0.017..6.628 rows=22192 loops=1)
+                                       Filter: ((tiempo_key >= 20251201) AND (tiempo_key <= 20261130))
+                                       Buffers: shared hit=296
+                           ->  Hash  (cost=49.62..49.62 rows=1462 width=12) (actual time=1.551..1.551 rows=1462 loops=3)
+                                 Buckets: 2048  Batches: 1  Memory Usage: 79kB
+                                 Buffers: shared hit=105
+                                 ->  Seq Scan on dim_tiempo t  (cost=0.00..49.62 rows=1462 width=12) (actual time=0.833..1.238 rows=1462 loops=3)
+                                       Buffers: shared hit=105
+ Planning:
+   Buffers: shared hit=30
+ Planning Time: 2.893 ms
+ Execution Time: 155.685 ms
+(69 filas)
+
+=== 4. Check-ins por mes desde bi.mv_checkins_mensuales ===
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=94.65..95.09 rows=35 width=40) (actual time=2.004..2.007 rows=12 loops=1)
+   Group Key: anio_mes
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=42
+   ->  Seq Scan on mv_checkins_mensuales  (cost=0.00..89.25 rows=1080 width=16) (actual time=0.019..1.612 rows=1080 loops=1)
+         Filter: ((anio_mes >= '2025-12'::bpchar) AND (anio_mes <= '2026-11'::bpchar))
+         Rows Removed by Filter: 2070
+         Buffers: shared hit=42
+ Planning:
+   Buffers: shared hit=56
+ Planning Time: 2.497 ms
+ Execution Time: 2.034 ms
+(12 filas)
+
