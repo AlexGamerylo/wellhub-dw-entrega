@@ -76,6 +76,8 @@ if ($Etapas -contains 'dw') {
         '-v', "etl_password=$($cfg.ETL_PASSWORD)", '-v', "app_password=$($cfg.DB_PASSWORD)")
     # La extraccion de Pentaho abre hasta 24 conexiones a la vez (03-etl/README.md); el rol trae limite 10
     Invoke-Consulta 'wellhub_dw' 'ALTER ROLE etl_pentaho CONNECTION LIMIT 30' | Out-Null
+    # La carga de check-ins usa una tabla temporal (03-etl/sql/06_hechos.sql) y 06_roles quita TEMPORARY a PUBLIC
+    Invoke-Consulta 'wellhub_dw' 'GRANT TEMPORARY ON DATABASE wellhub_dw TO rol_etl_escritura_dw' | Out-Null
     Invoke-Psql 'wellhub_dw' (Get-Archivo '02-dw/sql/07_indices.sql')
     Invoke-Psql 'wellhub_dw' (Get-Archivo '02-dw/sql/09_particionado.sql')
 }
