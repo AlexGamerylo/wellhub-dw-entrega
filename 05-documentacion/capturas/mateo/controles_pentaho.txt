@@ -1,0 +1,156 @@
+WELLHUB   |   INTEGRACIÓN EN PENTAHO 9.4   |   13 DE DICIEMBRE DE 2026
+PostgreSQL 17.12   |   UTC   |   Revisión de integración 552abe9
+
+01   Diagnóstico previo en entorno de prueba
+Usuario, límite de conexiones, TEMP
+etl_pentaho|10|f
+app_dashboard|20|f
+2026/12/13 19:53:45 - Leer sede.0 - FATAL: too many connections for role "etl_pentaho"
+ERROR:  permission denied to create temporary tables in database "wellhub_dw"
+LINE 1: CREATE TEMP TABLE tmp_prueba (i INT) ON COMMIT DROP;
+                          ^
+
+02   Conexiones en pg_stat_activity
+Instante UTC | sesiones de origen | sesiones de destino | total para etl_pentaho
+2026-12-13 19:56:54.631077+00|12|12|24
+2026-12-13 19:59:45.162319+00|12|12|24
+2026-12-13 20:01:42.481808+00|12|12|24
+
+Intento con una consulta de control adicional bajo el mismo usuario
+La consulta de control usó una sesión aparte de las del origen y el destino del trabajo.
+2026-12-13 19:59:33.400644+00|12|11|24
+2026/12/13 19:59:33 - Cargar stg_empresa.0 - FATAL: too many connections for role "etl_pentaho"
+
+03   Parámetro de inicio de las visitas
+SELECT etl.limite_checkin('INCREMENTAL');
+2026-11-30T02:59:00.000000Z
+Lectura predeterminada
+2026/12/13 19:59:44 - Configurar ventana.0 - Set variable ETL_LIMITE_CHECKIN to value [2026-11-30T02:59:00.000000Z]
+Fragmento de pg_stat_activity
+WHERE fecha_hora >= '-infinity'::TIMESTAMPTZ AND fecha_hora < 'infinity'::TIMESTAMPTZ
+2026/12/13 20:00:02 - Leer checkin.0 - Finished processing (I=1031000, O=0, R=0, W=1031000, U=0, E=0)
+Lectura con -param:CHECKIN_DESDE=2026-11-30T02:59:00.000000Z
+2026/12/13 20:01:43 - Leer checkin.0 - Finished processing (I=31382, O=0, R=0, W=31382, U=0, E=0)
+
+04   Resultados del trabajo completo y de los dos ensayos de diciembre
+
+full
+2026/12/13 20:01:25 - Kitchen - Processing ended after 4 minutes and 32 seconds (272 seconds total).
+Exit code 0 en 280 segundos
+
+incremental_predeterminado
+2026/12/13 20:03:09 - Kitchen - Processing ended after 3 minutes and 24 seconds (204 seconds total).
+Exit code 0 en 207 segundos
+
+incremental_con_corte
+2026/12/13 20:02:48 - Kitchen - Processing ended after 1 minutes and 7 seconds (67 seconds total).
+Exit code 0 en 70 segundos
+
+05   Carga completa en el entorno de control
+Entorno wellhub inicial
+Rol, límite y permiso TEMP | app_dashboard|20|f
+etl_pentaho|24|t
+ID, modo, estado, leídas, escritas, rechazadas, duración en segundos | 1|FULL|OK|1731350|1730350|1000|271.36
+ID, hecho, leídas, escritas, rechazadas | 1|fact_checkin|1001000|1000000|1000
+1|fact_cobro|580350|580350|0
+1|fact_reserva|150000|150000|0
+Origen por tipo de hecho | 1001000|580350|150000
+DW por tipo de hecho | 1000000|580350|150000
+Visitas repetidas, sin tarifa y reintentos únicos descartados | 0|0|1000
+Claves desconocidas en visitas, cobros y reservas | 0|0|0
+Catálogos de ubicaciones, actividades, feriados y tipos de cambio | 20|16|44|144
+Versiones adicionales para usuario, empresa, plan y sede | 0|0|0|0
+Código, versión, desde, hasta, precio | DIAMOND|1|2024-01-01|9999-12-31|129.99
+GOLD|1|2024-01-01|9999-12-31|79.99
+Aportes de usuarios en USD | 14206536.36
+Visitas con los reintentos S6 únicos | origen y destino coinciden | ec2ad7363b3950ec9cc35d01b0d559da76e52de1b772018580c527d3e5b43eb0 | ec2ad7363b3950ec9cc35d01b0d559da76e52de1b772018580c527d3e5b43eb0
+Cobros por ID, estado, importe de usuario y subsidio en centavos | origen y destino coinciden | 92a3e6cae709fac364790bc7ad94a8f5eccd997fe083c218c036cdd466f619ad | 92a3e6cae709fac364790bc7ad94a8f5eccd997fe083c218c036cdd466f619ad
+Reservas por ID | origen y destino coinciden | 653816863f17430e84062f10d6d3d38474478073bcebb6a42daa234888ddb0bb | 653816863f17430e84062f10d6d3d38474478073bcebb6a42daa234888ddb0bb
+Controles correctos
+
+03_validaciones.sql   |   extracto de conciliación
+Tarifas ausentes | pago a centros en USD
+Aporte de usuario del origen en USD | aporte del DW en USD | diferencias
+0|2754784.7247
+14206536.36|14206536.36|0
+
+06   Carga incremental con el corte explícito
+Entorno wellhub final
+Rol, límite y permiso TEMP | app_dashboard|20|f
+etl_pentaho|24|t
+ID, modo, estado, leídas, escritas, rechazadas, duración en segundos | 1|FULL|OK|1731350|1730350|1000|271.36
+2|INCREMENTAL|OK|795782|64050|2|66.63
+ID, hecho, leídas, escritas, rechazadas | 1|fact_checkin|1001000|1000000|1000
+1|fact_cobro|580350|580350|0
+1|fact_reserva|150000|150000|0
+2|fact_checkin|31382|30000|2
+2|fact_cobro|609900|29550|0
+2|fact_reserva|154500|4500|0
+Origen por tipo de hecho | 1031000|609900|154500
+DW por tipo de hecho | 1030000|609900|154500
+Visitas repetidas, sin tarifa y reintentos únicos descartados | 0|0|1000
+Claves desconocidas en visitas, cobros y reservas | 0|0|0
+Catálogos de ubicaciones, actividades, feriados y tipos de cambio | 20|16|44|144
+Versiones adicionales para usuario, empresa, plan y sede | 30|3|2|10
+Código, versión, desde, hasta, precio | DIAMOND|1|2024-01-01|2026-11-30|129.99
+DIAMOND|2|2026-12-01|9999-12-31|140.39
+GOLD|1|2024-01-01|2026-11-30|79.99
+GOLD|2|2026-12-01|9999-12-31|86.39
+Cobros GOLD de diciembre, importe mínimo y máximo | 5910|79.99|79.99
+Aportes de usuarios en USD | 14929827.36
+Visitas con los reintentos S6 únicos | origen y destino coinciden | d83683829c166afc1d9688367b441cd6ecc1671109f9a72e966163c0b8e577cf | d83683829c166afc1d9688367b441cd6ecc1671109f9a72e966163c0b8e577cf
+Cobros por ID, estado, importe de usuario y subsidio en centavos | origen y destino coinciden | 195ae2532807627995b4712ffb6d3cfba06d65b02ad9fb149986ea9dcb9dffd0 | 195ae2532807627995b4712ffb6d3cfba06d65b02ad9fb149986ea9dcb9dffd0
+Reservas por ID | origen y destino coinciden | 9a0e835426e04fa204d8be391c320873e7e298746abffdbb79de7c61f623e7fc | 9a0e835426e04fa204d8be391c320873e7e298746abffdbb79de7c61f623e7fc
+Controles correctos
+
+03_validaciones.sql   |   extracto de conciliación
+Tarifas ausentes | pago a centros en USD
+Aporte de usuario del origen en USD | aporte del DW en USD | diferencias
+0|2841013.8590
+14929827.36|14929827.36|0
+
+07   Carga incremental predeterminada en el entorno de diagnóstico
+Entorno wellhub_dic final
+Rol, límite y permiso TEMP | app_dashboard|20|f
+etl_pentaho|24|t
+ID, modo, estado, leídas, escritas, rechazadas, duración en segundos | 1|FULL|FALLIDA|0|0|0|0.34
+2|FULL|OK|1731350|1730350|1000|312.63
+3|INCREMENTAL|FALLIDA|0|0|0|0.37
+4|INCREMENTAL|OK|1795400|64050|1000|204.10
+ID, hecho, leídas, escritas, rechazadas | 2|fact_checkin|1001000|1000000|1000
+2|fact_cobro|580350|580350|0
+2|fact_reserva|150000|150000|0
+4|fact_checkin|1031000|30000|1000
+4|fact_cobro|609900|29550|0
+4|fact_reserva|154500|4500|0
+Origen por tipo de hecho | 1031000|609900|154500
+DW por tipo de hecho | 1030000|609900|154500
+Visitas repetidas, sin tarifa y reintentos únicos descartados | 0|0|1000
+Claves desconocidas en visitas, cobros y reservas | 0|0|0
+Catálogos de ubicaciones, actividades, feriados y tipos de cambio | 20|16|44|144
+Versiones adicionales para usuario, empresa, plan y sede | 30|3|2|10
+Código, versión, desde, hasta, precio | DIAMOND|1|2024-01-01|2026-11-30|129.99
+DIAMOND|2|2026-12-01|9999-12-31|140.39
+GOLD|1|2024-01-01|2026-11-30|79.99
+GOLD|2|2026-12-01|9999-12-31|86.39
+Cobros GOLD de diciembre, importe mínimo y máximo | 5910|79.99|79.99
+Aportes de usuarios en USD | 14929827.36
+Visitas con los reintentos S6 únicos | origen y destino coinciden | d83683829c166afc1d9688367b441cd6ecc1671109f9a72e966163c0b8e577cf | d83683829c166afc1d9688367b441cd6ecc1671109f9a72e966163c0b8e577cf
+Cobros por ID, estado, importe de usuario y subsidio en centavos | origen y destino coinciden | 195ae2532807627995b4712ffb6d3cfba06d65b02ad9fb149986ea9dcb9dffd0 | 195ae2532807627995b4712ffb6d3cfba06d65b02ad9fb149986ea9dcb9dffd0
+Reservas por ID | origen y destino coinciden | 9a0e835426e04fa204d8be391c320873e7e298746abffdbb79de7c61f623e7fc | 9a0e835426e04fa204d8be391c320873e7e298746abffdbb79de7c61f623e7fc
+Controles correctos
+
+03_validaciones.sql   |   extracto de conciliación
+Tarifas ausentes | pago a centros en USD
+Aporte de usuario del origen en USD | aporte del DW en USD | diferencias
+0|2841013.8590
+14929827.36|14929827.36|0
+
+08   Sumas SHA-256 de los archivos de Pentaho utilizados
+f477a07a66cba15d0b2f5281d9deb549b6455259d02931b0676da7036195f389  03-etl/pentaho/00_iniciar.ktr
+f99c5440a32233062d8388b56897e75aba9461ab179d85ab7b445432bea6ded4  03-etl/pentaho/01_extraer_oltp.ktr
+e62e600ad8357096619d49cdc6625fc4729e500bd3f3f53e2a1cbda701466a9e  03-etl/pentaho/02_extraer_externas.ktr
+638eb10d8580cc9acfbbbd2ae9e3f0591fa291d29c67d1a70df331ef244ae16c  03-etl/pentaho/06_publicar.ktr
+ecd9bfdba84a5d623ace31577f1e97df0660afbd57352c7c91667c979ba5c02f  03-etl/pentaho/07_finalizar.ktr
+6899dc9d292125c7e01fa35de218ef840016bfba8e9e17fd951473ec7fff6653  03-etl/pentaho/08_fallo.ktr
+6cb965666e25634882bd0a382070df860c0049b269ce956fbe9294ddf8fb3301  03-etl/pentaho/job_principal.kjb
