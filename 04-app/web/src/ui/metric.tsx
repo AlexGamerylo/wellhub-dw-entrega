@@ -19,14 +19,16 @@ export function compareWords(
 ): { word: string; rest: string; tone: 'bueno' | 'malo' | 'igual' } {
   const change = value - previous;
   const rest = ` frente a ${format(previous)}`;
-  if (Math.abs(change) < 1e-9) return { word: 'Igual', rest, tone: 'igual' };
+  const cambio = (formatCambio ?? format)(Math.abs(change));
+  // Si el cambio redondeado se lee como cero («0,0 pts»), se dice «Igual» y no «Subió 0,0».
+  if (Math.abs(change) < 1e-9 || !/[1-9]/.test(cambio)) return { word: 'Igual', rest, tone: 'igual' };
   // El cambio relativo solo si se nota (≥ 0,05 %) y si la cifra no es ya un porcentaje.
   const rel = previous !== 0 ? Math.abs(change / previous) * 100 : 0;
   const relativo =
     !formatCambio && rel >= 0.05 ? ` (${change > 0 ? '+' : '−'}${porcentaje.format(rel)} %)` : '';
   const sube = change > 0;
   return {
-    word: `${sube ? 'Subió' : 'Bajó'} ${(formatCambio ?? format)(Math.abs(change))}${relativo}`,
+    word: `${sube ? 'Subió' : 'Bajó'} ${cambio}${relativo}`,
     rest,
     tone: sube === (mejorSi === 'sube') ? 'bueno' : 'malo',
   };

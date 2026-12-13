@@ -56,8 +56,12 @@ if ($Etapas -contains 'oltp') {
     if ($existe -eq '1') {
         Write-Host '  La base wellhub ya existe: se deja como esta.' -ForegroundColor Yellow
     } else {
+        # Historia 2024-2026 con volumen (generador), revision 3FN, calidad y rol de lectura del ETL
         Invoke-Consulta 'postgres' 'CREATE DATABASE wellhub' | Out-Null
-        Invoke-Psql 'wellhub' (Get-Archivo '01-oltp/base/00_crear_todo.sql')
+        Invoke-Psql 'wellhub' (Get-Archivo '01-oltp/generador/01_carga_inicial.sql')
+        Invoke-Psql 'wellhub' (Get-Archivo '01-oltp/sql/01_revision_3fn.sql')
+        Invoke-Psql 'wellhub' (Get-Archivo '01-oltp/sql/03_calidad.sql')
+        Invoke-Psql 'wellhub' (Get-Archivo '01-oltp/sql/04_roles_oltp.sql')
     }
 }
 
@@ -70,6 +74,10 @@ if ($Etapas -contains 'dw') {
     }
     Invoke-Psql 'wellhub_dw' (Get-Archivo '02-dw/sql/06_roles_y_permisos.sql') @(
         '-v', "etl_password=$($cfg.ETL_PASSWORD)", '-v', "app_password=$($cfg.DB_PASSWORD)")
+    # La extraccion de Pentaho abre hasta 24 conexiones a la vez (03-etl/README.md); el rol trae limite 10
+    Invoke-Consulta 'wellhub_dw' 'ALTER ROLE etl_pentaho CONNECTION LIMIT 30' | Out-Null
+    # La carga de check-ins usa una tabla temporal (03-etl/sql/06_hechos.sql) y 06_roles quita TEMPORARY a PUBLIC
+    Invoke-Consulta 'wellhub_dw' 'GRANT TEMPORARY ON DATABASE wellhub_dw TO rol_etl_escritura_dw' | Out-Null
     Invoke-Psql 'wellhub_dw' (Get-Archivo '02-dw/sql/07_indices.sql')
     Invoke-Psql 'wellhub_dw' (Get-Archivo '02-dw/sql/09_particionado.sql')
 }
@@ -83,11 +91,18 @@ if ($Etapas -contains 'etl') {
     if (-not $Kitchen -or -not (Test-Path $Kitchen)) {
         throw 'No encuentro kitchen.bat. Pasa -Kitchen C:\ruta\data-integration\Kitchen.bat o define la variable KITCHEN.'
     }
-    if (-not $FuentesDir) { $FuentesDir = Join-Path $raiz '03-etl/dev/fuentes' }
+    if (-not $FuentesDir) { $FuentesDir = Join-Path $raiz '01-oltp/fuentes-externas' }
     $job = Get-Archivo '03-etl/pentaho/job_principal.kjb'
     Write-Host "  Kitchen job_principal.kjb (MODO=$Modo)" -ForegroundColor DarkGray
-    & $Kitchen "/file:$job" "/param:MODO=$Modo" "/param:FUENTES_DIR=$FuentesDir" /level:Basic
+    # La base del OLTP se llama wellhub: el job trae WellHub por defecto y PostgreSQL distingue mayusculas.
+    # Cada /param va entre comillas: sin ellas, cmd parte el argumento en el signo = y Kitchen lo ignora.
+    $argumentos = @("/file:$job", "/param:MODO=$Modo", "/param:FUENTES_DIR=$FuentesDir", '/param:DB_OLTP=wellhub', '/level:Basic') |
+        ForEach-Object { '"' + $_ + '"' }
+    & cmd.exe /c "`"$Kitchen`" $($argumentos -join ' ')"
     if ($LASTEXITCODE -ne 0) { throw "El job de Pentaho termino con codigo $LASTEXITCODE." }
+    # Kitchen puede terminar en 0 aunque una transformacion falle: se confirma que haya hechos cargados
+    $cargados = Invoke-Consulta 'wellhub_dw' 'SELECT COUNT(*) FROM dw.fact_checkin'
+    if ([int64]$cargados -eq 0) { throw 'El job termino pero dw.fact_checkin quedo vacia. Revisa el log de Kitchen.' }
     Invoke-Psql 'wellhub_dw' (Get-Archivo '03-etl/sql/03_validaciones.sql')
 }
 

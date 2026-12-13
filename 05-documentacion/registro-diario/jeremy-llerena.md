@@ -111,3 +111,32 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Captura: pendiente (van en `05-documentacion/capturas/jeremy/`)
 - Siguiente: tomar las capturas y hacer la prueba completa cuando estén en `main` las partes de
   Mateo, Allan y Bryan.
+
+## 2026-12-13 (domingo) · [horas por completar]
+
+**Revisión e integración**
+
+- Hice: revisé los pull request de Allan, Bryan y Mateo antes de que entraran a `main`. Corrí los
+  scripts de Allan desde cero en una base aparte para ver que funcionen.
+- Problema: el `09_particionado.sql` de Allan cambia la unicidad de `fact_checkin` a
+  `(checkin_id, tiempo_key)` y la carga de Bryan usaba `ON CONFLICT (checkin_id)`.
+- Solución: se lo avisé a Bryan y lo corrigió antes de unir su rama.
+- Commit: `9893dd5` "corrige la recarga de check-ins al cambiar de partición" (de Bryan)
+
+**Prueba completa**
+
+- Hice: la prueba de punta a punta con `scripts/ejecutar_todo.ps1`: OLTP con el generador de
+  Mateo, DW de Allan, job de Pentaho de Bryan y esquema `bi`.
+- Commit: `9c7cf6d` "carga el oltp con el generador y las fuentes de mateo"
+- Problema: el job terminó sin error pero el DW quedó vacío. El job buscaba la base `WellHub` y
+  la nuestra es `wellhub`; el cmd partía `/param:DB_OLTP=wellhub` en el signo igual; y el rol
+  `etl_pentaho` tenía límite de 10 conexiones cuando la extracción abre hasta 24.
+- Solución: cada parámetro entre comillas, límite de 30 conexiones y una revisión que detiene el
+  script si `fact_checkin` queda vacía.
+- Commit: `dc0278d` "corrige parametros de kitchen y limite de conexiones del etl"
+- Problema: la revisión atrapó otro error. La carga usa una tabla temporal y el script de roles
+  le quita a PUBLIC el permiso de crearlas.
+- Solución: le di ese permiso al rol del ETL.
+- Commit: `fd72b49` "da permiso de tablas temporales al rol del etl"
+- Aprendí: que una parte funcione sola no quiere decir que funcione junta. Cada uno probó con su
+  base, y los errores aparecieron recién al unir todo.

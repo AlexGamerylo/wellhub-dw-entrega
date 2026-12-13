@@ -7,7 +7,7 @@ corporativo diseñada en el primer parcial, cargado con un proceso ETL en Pentah
 por una aplicación web con dashboards de indicadores.
 
 ```
- wellhub (OLTP)  ──►  ETL (Pentaho)  ──►  wellhub_dw (modelo estrella)  ──►  App web
+ wellhub (OLTP)  ──►  ETL (Pentaho)  ──►  wellhub_dw (constelación)   ──►  App web
    01-oltp/             03-etl/             02-dw/                             04-app/
 ```
 ## Integrantes
