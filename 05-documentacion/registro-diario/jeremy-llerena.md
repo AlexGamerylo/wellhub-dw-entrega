@@ -14,7 +14,7 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Problema: había tomado como base el proyecto de Base de Datos I, y el enunciado pedía el del
   Parcial 1 de Base de Datos II (Wellhub).
 - Solución: cambié la base de origen y ajusté el plan y el contrato de datos a Wellhub.
-- Commit: `1168ccb` "estructura inicial del proyecto, plan y contrato de datos"
+- Commit: `2da3d8f` "estructura inicial del proyecto, plan y contrato de datos"
 - Siguiente: empezar la app.
 
 ## 2026-12-10 (jueves)
@@ -24,7 +24,7 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Hice: la base de la app (API, web y pantalla Resumen). Los toques de diseño salieron de un
   proyecto personal mío, donde ya tenía avanzados los tokens, los botones y los gráficos. Aquí
   solo hubo que aplicarlos.
-- Commit: `5582be7` "agrega esqueleto de la app con api, web y pantalla resumen"
+- Commit: `b7552e3` "agrega esqueleto de la app con api, web y pantalla resumen"
 - Problema: lo que más me costó fue conectar los datos con lo que se muestra, o sea, que cada
   pantalla consuma los datos que le tocan.
 - Solución: un esquema `bi` con vistas que juntan cada hecho con sus dimensiones, y un endpoint
@@ -38,7 +38,7 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Hice: las vistas y tres vistas materializadas. La vista es una consulta guardada y siempre está
   al día. La materializada guarda el resultado y es rápida, pero hay que refrescarla después de
   cada carga.
-- Commit: `1ae309b` "agrega esquema bi con vistas y vistas materializadas"
+- Commit: `4ceea9c` "agrega esquema bi con vistas y vistas materializadas"
 - Decisión: el mapa de calor solo se guarda con país y tipo de partner. Con todos los filtros
   eran 601 962 filas y el hecho tiene 1 millón, así que no resumía casi nada. Con otros filtros
   se consulta el detalle.
@@ -49,7 +49,7 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 
 - Hice: los filtros de plan y modalidad. Cada filtro se valida y va como parámetro. Si no, habría
   inyección SQL: alguien escribe código en el filtro y la base lo ejecuta.
-- Commit: `50888d8` "agrega filtros de plan y modalidad con consultas parametrizadas"
+- Commit: `5f98c95` "agrega filtros de plan y modalidad con consultas parametrizadas"
 - Decisión: el país no filtra los ingresos. El país sale de la sede y un cobro es de la
   suscripción, no de una visita, así que `fact_cobro` no tiene sede. La pantalla lo avisa en vez
   de mostrar un número engañoso.
@@ -59,7 +59,7 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Hice: el drill-down de año a trimestre y a mes. Por ejemplo, 2025 tiene 301 516 check-ins
   aprobados, el trimestre 2 tiene 75 339, y abril, mayo y junio suman ese trimestre. Para volver
   a subir es roll-up.
-- Commit: `bba900d` "agrega pantallas tendencias y empresas con drill-down"
+- Commit: `7620bd8` "agrega pantallas tendencias y empresas con drill-down"
 - Resultado: la primera es Empresa Corporativa 138 con 1 629 visitas y el promedio es 1 507, o
   sea, casi no hay diferencia. Subsidio tiene 180 767 visitas y las otras modalidades unas 60 000
   cada una. Son datos de prueba, en los que 3 de cada 5 contratos se generan con subsidio.
@@ -70,14 +70,14 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
   las opciones cinco minutos y tenía la respuesta de antes de que existiera el filtro de empresa.
 - Solución: si falta una lista, se usa una vacía. Si falla una pantalla, sale un mensaje y un
   botón para recargar.
-- Commit: `639e49f` "corrige caida de filtros con respuesta vieja en cache"
+- Commit: `0d59a16` "corrige caida de filtros con respuesta vieja en cache"
 - Aprendí: aunque el código esté bien, el navegador puede tener datos viejos. No hay que asumir
   que la respuesta siempre llega completa.
 
 **Partners, planes, clases y validación**
 
 - Hice: los endpoints y las pantallas que faltaban.
-- Commits: `8cb3f0b` "agrega endpoints de partners, planes, clases y validacion" y `203a869`
+- Commits: `350b4d7` "agrega endpoints de partners, planes, clases y validacion" y `c5f777d`
   "agrega pantallas de partners, planes, clases y validacion"
 - Resultado: para la gerencia la más útil es Resumen, por los ingresos, el margen y los pagos a
   partners. La tasa de rechazo sale cerca del 20 % porque los datos son sintéticos y al azar: hay
@@ -92,7 +92,7 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
   PostgreSQL tiene que revisar cada dimensión. Un `LEFT JOIN` a una clave única no quita ni
   duplica filas, y si la consulta no usa esa dimensión, se la salta. Bajó a 359 ms con los mismos
   resultados.
-- Commit: `684d1de` "optimiza vistas bi con left join y guarda planes de ejecucion"
+- Commit: `d0c6eb8` "optimiza vistas bi con left join y guarda planes de ejecucion"
 - Aprendí: el índice BRIN guarda rangos por bloque, ocupa poco y sirve porque los datos están
   ordenados por fecha. En los planes, las lecturas de dimensiones bajaron de 18 a 3.
 - Por mejorar: contar usuarios distintos sobre unas 340 000 filas sigue lento. Se podría hacer
@@ -102,7 +102,7 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 
 - Hice: el script `scripts/ejecutar_todo.ps1`, que corre OLTP, DW, ETL y esquema `bi` en orden.
   Por ahora solo está probada la etapa de la app.
-- Commit: `788dd48` "agrega script ejecutar_todo y actualiza readme de la app"
+- Commit: `42110bd` "agrega script ejecutar_todo y actualiza readme de la app"
 - Siguiente: completar la bitácora.
 
 ## 2026-12-11 (viernes)
@@ -121,7 +121,7 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Problema: el `09_particionado.sql` de Allan cambia la unicidad de `fact_checkin` a
   `(checkin_id, tiempo_key)` y la carga de Bryan usaba `ON CONFLICT (checkin_id)`.
 - Solución: se lo avisé a Bryan y lo corrigió antes de unir su rama.
-- Commit: `9893dd5` "corrige la recarga de check-ins al cambiar de partición" (de Bryan)
+- Commit: `19c3e8b` "corrige la recarga de check-ins al cambiar de partición" (de Bryan)
 
 ## 2026-12-13 (domingo)
 
@@ -129,17 +129,17 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 
 - Hice: la prueba de punta a punta con `scripts/ejecutar_todo.ps1`: OLTP con el generador de
   Mateo, DW de Allan, job de Pentaho de Bryan y esquema `bi`.
-- Commit: `9c7cf6d` "carga el oltp con el generador y las fuentes de mateo"
+- Commit: `3c6ea67` "carga el oltp con el generador y las fuentes de mateo"
 - Problema: el job terminó sin error pero el DW quedó vacío. El job buscaba la base `WellHub` y
   la nuestra es `wellhub`; el cmd partía `/param:DB_OLTP=wellhub` en el signo igual; y el rol
   `etl_pentaho` tenía límite de 10 conexiones cuando la extracción abre hasta 24.
 - Solución: cada parámetro entre comillas, límite de 30 conexiones y una revisión que detiene el
   script si `fact_checkin` queda vacía.
-- Commit: `dc0278d` "corrige parametros de kitchen y limite de conexiones del etl"
+- Commit: `ec0bfd3` "corrige parametros de kitchen y limite de conexiones del etl"
 - Problema: la revisión atrapó otro error. La carga usa una tabla temporal y el script de roles
   le quita a PUBLIC el permiso de crearlas.
 - Solución: le di ese permiso al rol del ETL.
-- Commit: `fd72b49` "da permiso de tablas temporales al rol del etl"
+- Commit: `2649513` "da permiso de tablas temporales al rol del etl"
 - Hice: apliqué `05_cambios_para_historico.sql` de Mateo y corrí el job en modo incremental.
   Cargó solo los 30 000 check-ins de diciembre, y los planes GOLD y DIAMOND y los 30 usuarios
   suspendidos quedaron con dos versiones (SCD 2). Completé los pasos de ejecución en

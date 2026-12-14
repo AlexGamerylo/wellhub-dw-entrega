@@ -10,7 +10,7 @@ Una entrada por día trabajado, la más reciente al final.
   y reservas coincidieran. Los tres controles de coherencia dieron cero diferencias.
 - Hice: generé 35 meses de operaciones simuladas y preparé dos archivos CSV y dos JSON con
   ubicaciones, actividades, feriados y tipos de cambio.
-- Commit: `42eaac2` "OLTP Implementada"
+- Commit: `39aac3a` "OLTP Implementada"
 
 ## 2026-12-11 (viernes)
 
@@ -21,7 +21,7 @@ Una entrada por día trabajado, la más reciente al final.
 - Hice: verifiqué que la cuenta de extracción pudiera leer las 16 tablas sin modificar el
   origen. Preparé los cambios de diciembre para comprobar que el almacén conservara los precios
   y estados anteriores.
-- Commit: `42eaac2` "OLTP Implementada"
+- Commit: `39aac3a` "OLTP Implementada"
 
 ## 2026-12-13 (domingo)
 
@@ -38,5 +38,5 @@ Una entrada por día trabajado, la más reciente al final.
   comparar 2024 y 2025 observé que aumentó la cantidad de usuarios activos, aunque las visitas
   por persona bajaron de 22,72 a 17,01.
 - Hice: entregué mi bitácora técnica y mi conclusión en el documento general.
-- Commit: `b3aceb4` "Documentacion Proyecto", `ada0e68` "agrega bitácora técnica y registro
-  diario de mateo" y `a065a2d` "agrega conclusión de mateo al documento general"
+- Commit: `1acce8e` "Documentacion Proyecto", `c32e63a` "agrega bitácora técnica y registro
+  diario de mateo" y `29c340a` "agrega conclusión de mateo al documento general"
