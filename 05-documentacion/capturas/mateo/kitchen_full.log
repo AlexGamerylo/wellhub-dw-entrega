@@ -1,0 +1,168 @@
+Dec 13, 2026 7:56:46 PM sun.util.locale.provider.LocaleProviderAdapter <clinit>
+WARNING: COMPAT locale provider will be removed in a future release
+2026/12/13 19:56:49 - Kitchen - Logging is at level : Basic
+2026/12/13 19:56:49 - Kitchen - Start of run.
+2026/12/13 19:56:53 - job_principal - Start of job execution
+2026/12/13 19:56:53 - job_principal - Starting entry [Iniciar control]
+2026/12/13 19:56:53 - 00_iniciar - Dispatching started for transformation [00_iniciar]
+2026/12/13 19:56:54 - Ejecutar carga SQL.0 - Finished reading query, closing connection
+2026/12/13 19:56:54 - Configurar ventana.0 - Setting environment variables...
+2026/12/13 19:56:54 - Configurar ventana.0 - Set variable ETL_LIMITE_CHECKIN to value [-infinity]
+2026/12/13 19:56:54 - Configurar ventana.0 - Finished after 1 rows.
+2026/12/13 19:56:54 - Configurar ventana.0 - Finished processing (I=0, O=0, R=1, W=1, U=0, E=0)
+2026/12/13 19:56:54 - Ejecutar carga SQL.0 - Finished processing (I=1, O=0, R=0, W=1, U=0, E=0)
+2026/12/13 19:56:54 - job_principal - Starting entry [Extraer OLTP]
+2026/12/13 19:56:54 - 01_extraer_oltp - Dispatching started for transformation [01_extraer_oltp]
+2026/12/13 19:56:54 - Cargar stg_plan.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_partner.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_usuario.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_sede.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_reserva.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_plan_sede.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_actividad.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_pago_suscripcion.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_checkin.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_suscripcion.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_empresa.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Cargar stg_contrato_empresa.0 - Connected to database [wellhub_dw] (commit=10000)
+2026/12/13 19:56:54 - Leer plan.0 - Finished reading query, closing connection
+2026/12/13 19:56:54 - Leer plan.0 - Finished processing (I=5, O=0, R=0, W=5, U=0, E=0)
+2026/12/13 19:56:54 - Leer contrato_empresa.0 - Finished reading query, closing connection
+2026/12/13 19:56:54 - Leer contrato_empresa.0 - Finished processing (I=206, O=0, R=0, W=206, U=0, E=0)
+2026/12/13 19:56:54 - Cargar stg_plan.0 - Finished processing (I=0, O=5, R=5, W=5, U=0, E=0)
+2026/12/13 19:56:54 - Leer partner.0 - Finished reading query, closing connection
+2026/12/13 19:56:54 - Leer partner.0 - Finished processing (I=400, O=0, R=0, W=400, U=0, E=0)
+2026/12/13 19:56:54 - Leer sede.0 - Finished reading query, closing connection
+2026/12/13 19:56:54 - Leer sede.0 - Finished processing (I=1200, O=0, R=0, W=1200, U=0, E=0)
+2026/12/13 19:56:54 - Leer empresa.0 - Finished reading query, closing connection
+2026/12/13 19:56:55 - Leer empresa.0 - Finished processing (I=206, O=0, R=0, W=206, U=0, E=0)
+2026/12/13 19:56:55 - Cargar stg_partner.0 - Finished processing (I=0, O=400, R=400, W=400, U=0, E=0)
+2026/12/13 19:56:55 - Cargar stg_contrato_empresa.0 - Finished processing (I=0, O=206, R=206, W=206, U=0, E=0)
+2026/12/13 19:56:55 - Cargar stg_empresa.0 - Finished processing (I=0, O=206, R=206, W=206, U=0, E=0)
+2026/12/13 19:56:55 - Leer plan_sede.0 - Finished reading query, closing connection
+2026/12/13 19:56:55 - Leer plan_sede.0 - Finished processing (I=7200, O=0, R=0, W=7200, U=0, E=0)
+2026/12/13 19:56:55 - Cargar stg_sede.0 - Finished processing (I=0, O=1200, R=1200, W=1200, U=0, E=0)
+2026/12/13 19:56:56 - Cargar stg_plan_sede.0 - Finished processing (I=0, O=7200, R=7200, W=7200, U=0, E=0)
+2026/12/13 19:56:57 - Leer usuario.0 - Finished reading query, closing connection
+2026/12/13 19:56:57 - Leer usuario.0 - Finished processing (I=30000, O=0, R=0, W=30000, U=0, E=0)
+2026/12/13 19:56:58 - Cargar stg_usuario.0 - Finished processing (I=0, O=30000, R=30000, W=30000, U=0, E=0)
+2026/12/13 19:56:58 - Leer suscripcion.0 - Finished reading query, closing connection
+2026/12/13 19:56:58 - Leer suscripcion.0 - Finished processing (I=32000, O=0, R=0, W=32000, U=0, E=0)
+2026/12/13 19:56:58 - Leer reserva.0 - linenr 50000
+2026/12/13 19:56:58 - Leer actividad.0 - linenr 50000
+2026/12/13 19:56:58 - Cargar stg_suscripcion.0 - Finished processing (I=0, O=32000, R=32000, W=32000, U=0, E=0)
+2026/12/13 19:56:58 - Leer actividad.0 - Finished reading query, closing connection
+2026/12/13 19:56:58 - Leer actividad.0 - Finished processing (I=60000, O=0, R=0, W=60000, U=0, E=0)
+2026/12/13 19:56:59 - Cargar stg_reserva.0 - linenr 50000
+2026/12/13 19:56:59 - Cargar stg_actividad.0 - linenr 50000
+2026/12/13 19:56:59 - Leer pago_suscripcion.0 - linenr 50000
+2026/12/13 19:56:59 - Leer checkin.0 - linenr 50000
+2026/12/13 19:56:59 - Cargar stg_actividad.0 - Finished processing (I=0, O=60000, R=60000, W=60000, U=0, E=0)
+2026/12/13 19:57:00 - Cargar stg_checkin.0 - linenr 50000
+2026/12/13 19:57:00 - Cargar stg_pago_suscripcion.0 - linenr 50000
+2026/12/13 19:57:00 - Leer reserva.0 - linenr 100000
+2026/12/13 19:57:00 - Cargar stg_reserva.0 - linenr 100000
+2026/12/13 19:57:00 - Leer pago_suscripcion.0 - linenr 100000
+2026/12/13 19:57:00 - Leer checkin.0 - linenr 100000
+2026/12/13 19:57:01 - Cargar stg_pago_suscripcion.0 - linenr 100000
+2026/12/13 19:57:01 - Leer reserva.0 - linenr 150000
+2026/12/13 19:57:01 - Leer reserva.0 - linenr 150000
+2026/12/13 19:57:01 - Leer reserva.0 - Finished reading query, closing connection
+2026/12/13 19:57:01 - Leer reserva.0 - Finished processing (I=150000, O=0, R=0, W=150000, U=0, E=0)
+2026/12/13 19:57:01 - Cargar stg_checkin.0 - linenr 100000
+2026/12/13 19:57:02 - Cargar stg_reserva.0 - linenr 150000
+2026/12/13 19:57:02 - Cargar stg_reserva.0 - Finished processing (I=0, O=150000, R=150000, W=150000, U=0, E=0)
+2026/12/13 19:57:02 - Leer pago_suscripcion.0 - linenr 150000
+2026/12/13 19:57:02 - Leer checkin.0 - linenr 150000
+2026/12/13 19:57:02 - Cargar stg_pago_suscripcion.0 - linenr 150000
+2026/12/13 19:57:02 - Cargar stg_checkin.0 - linenr 150000
+2026/12/13 19:57:03 - Leer pago_suscripcion.0 - linenr 200000
+2026/12/13 19:57:03 - Leer checkin.0 - linenr 200000
+2026/12/13 19:57:03 - Cargar stg_pago_suscripcion.0 - linenr 200000
+2026/12/13 19:57:04 - Cargar stg_checkin.0 - linenr 200000
+2026/12/13 19:57:04 - Leer pago_suscripcion.0 - linenr 250000
+2026/12/13 19:57:05 - Cargar stg_pago_suscripcion.0 - linenr 250000
+2026/12/13 19:57:05 - Leer checkin.0 - linenr 250000
+2026/12/13 19:57:05 - Cargar stg_checkin.0 - linenr 250000
+2026/12/13 19:57:05 - Leer pago_suscripcion.0 - linenr 300000
+2026/12/13 19:57:06 - Cargar stg_pago_suscripcion.0 - linenr 300000
+2026/12/13 19:57:06 - Leer checkin.0 - linenr 300000
+2026/12/13 19:57:06 - Leer pago_suscripcion.0 - linenr 350000
+2026/12/13 19:57:06 - Cargar stg_checkin.0 - linenr 300000
+2026/12/13 19:57:07 - Cargar stg_pago_suscripcion.0 - linenr 350000
+2026/12/13 19:57:07 - Leer checkin.0 - linenr 350000
+2026/12/13 19:57:07 - Leer pago_suscripcion.0 - linenr 400000
+2026/12/13 19:57:08 - Cargar stg_pago_suscripcion.0 - linenr 400000
+2026/12/13 19:57:08 - Cargar stg_checkin.0 - linenr 350000
+2026/12/13 19:57:09 - Leer pago_suscripcion.0 - linenr 450000
+2026/12/13 19:57:09 - Leer checkin.0 - linenr 400000
+2026/12/13 19:57:09 - Cargar stg_pago_suscripcion.0 - linenr 450000
+2026/12/13 19:57:09 - Cargar stg_checkin.0 - linenr 400000
+2026/12/13 19:57:10 - Leer pago_suscripcion.0 - linenr 500000
+2026/12/13 19:57:10 - Leer checkin.0 - linenr 450000
+2026/12/13 19:57:10 - Cargar stg_pago_suscripcion.0 - linenr 500000
+2026/12/13 19:57:10 - Cargar stg_checkin.0 - linenr 450000
+2026/12/13 19:57:11 - Leer pago_suscripcion.0 - linenr 550000
+2026/12/13 19:57:11 - Leer checkin.0 - linenr 500000
+2026/12/13 19:57:11 - Cargar stg_pago_suscripcion.0 - linenr 550000
+2026/12/13 19:57:12 - Cargar stg_checkin.0 - linenr 500000
+2026/12/13 19:57:12 - Leer pago_suscripcion.0 - Finished reading query, closing connection
+2026/12/13 19:57:12 - Leer pago_suscripcion.0 - Finished processing (I=580350, O=0, R=0, W=580350, U=0, E=0)
+2026/12/13 19:57:12 - Cargar stg_pago_suscripcion.0 - Finished processing (I=0, O=580350, R=580350, W=580350, U=0, E=0)
+2026/12/13 19:57:12 - Leer checkin.0 - linenr 550000
+2026/12/13 19:57:13 - Cargar stg_checkin.0 - linenr 550000
+2026/12/13 19:57:13 - Leer checkin.0 - linenr 600000
+2026/12/13 19:57:14 - Cargar stg_checkin.0 - linenr 600000
+2026/12/13 19:57:15 - Leer checkin.0 - linenr 650000
+2026/12/13 19:57:15 - Cargar stg_checkin.0 - linenr 650000
+2026/12/13 19:57:16 - Leer checkin.0 - linenr 700000
+2026/12/13 19:57:16 - Cargar stg_checkin.0 - linenr 700000
+2026/12/13 19:57:17 - Leer checkin.0 - linenr 750000
+2026/12/13 19:57:18 - Cargar stg_checkin.0 - linenr 750000
+2026/12/13 19:57:18 - Leer checkin.0 - linenr 800000
+2026/12/13 19:57:19 - Cargar stg_checkin.0 - linenr 800000
+2026/12/13 19:57:19 - Leer checkin.0 - linenr 850000
+2026/12/13 19:57:20 - Cargar stg_checkin.0 - linenr 850000
+2026/12/13 19:57:20 - Leer checkin.0 - linenr 900000
+2026/12/13 19:57:21 - Cargar stg_checkin.0 - linenr 900000
+2026/12/13 19:57:21 - Leer checkin.0 - linenr 950000
+2026/12/13 19:57:22 - Cargar stg_checkin.0 - linenr 950000
+2026/12/13 19:57:23 - Leer checkin.0 - linenr 1000000
+2026/12/13 19:57:23 - Leer checkin.0 - Finished reading query, closing connection
+2026/12/13 19:57:23 - Leer checkin.0 - Finished processing (I=1001000, O=0, R=0, W=1001000, U=0, E=0)
+2026/12/13 19:57:23 - Cargar stg_checkin.0 - linenr 1000000
+2026/12/13 19:57:23 - Cargar stg_checkin.0 - Finished processing (I=0, O=1001000, R=1001000, W=1001000, U=0, E=0)
+2026/12/13 19:57:23 - job_principal - Starting entry [Extraer fuentes externas]
+2026/12/13 19:57:23 - 02_extraer_externas - Dispatching started for transformation [02_extraer_externas]
+2026/12/13 19:57:23 - Cargar stg_feriados.0 - Connected to database [wellhub_dw] (commit=1000)
+2026/12/13 19:57:23 - Cargar stg_ubicaciones.0 - Connected to database [wellhub_dw] (commit=1000)
+2026/12/13 19:57:23 - Cargar stg_actividades_catalogo.0 - Connected to database [wellhub_dw] (commit=1000)
+2026/12/13 19:57:23 - Cargar stg_tipos_cambio.0 - Connected to database [wellhub_dw] (commit=1000)
+2026/12/13 19:57:23 - Leer ubicaciones.csv.0 - Header row skipped in file '/oltp/fuentes-externas/ubicaciones.csv'
+2026/12/13 19:57:23 - Leer actividades.csv.0 - Header row skipped in file '/oltp/fuentes-externas/actividades.csv'
+2026/12/13 19:57:23 - Leer ubicaciones.csv.0 - Finished processing (I=21, O=0, R=0, W=20, U=0, E=0)
+2026/12/13 19:57:23 - Leer actividades.csv.0 - Finished processing (I=17, O=0, R=0, W=16, U=0, E=0)
+2026/12/13 19:57:23 - Leer feriados_ecuador.json.0 - Finished processing (I=44, O=0, R=0, W=44, U=0, E=0)
+2026/12/13 19:57:23 - Cargar stg_actividades_catalogo.0 - Finished processing (I=0, O=16, R=16, W=16, U=0, E=0)
+2026/12/13 19:57:23 - Cargar stg_ubicaciones.0 - Finished processing (I=0, O=20, R=20, W=20, U=0, E=0)
+2026/12/13 19:57:23 - Cargar stg_feriados.0 - Finished processing (I=0, O=44, R=44, W=44, U=0, E=0)
+2026/12/13 19:57:23 - Leer tipos_cambio.json.0 - Finished processing (I=144, O=0, R=0, W=144, U=0, E=0)
+2026/12/13 19:57:23 - Cargar stg_tipos_cambio.0 - Finished processing (I=0, O=144, R=144, W=144, U=0, E=0)
+2026/12/13 19:57:23 - job_principal - Starting entry [Publicar y validar]
+2026/12/13 19:57:23 - 06_publicar - Dispatching started for transformation [06_publicar]
+2026/12/13 20:01:25 - Ejecutar carga SQL.0 - Finished reading query, closing connection
+2026/12/13 20:01:25 - Ejecutar carga SQL.0 - Finished processing (I=1, O=0, R=0, W=1, U=0, E=0)
+2026/12/13 20:01:25 - job_principal - Starting entry [Cerrar control]
+2026/12/13 20:01:25 - 07_finalizar - Dispatching started for transformation [07_finalizar]
+2026/12/13 20:01:25 - Ejecutar carga SQL.0 - Finished reading query, closing connection
+2026/12/13 20:01:25 - Ejecutar carga SQL.0 - Finished processing (I=1, O=0, R=0, W=1, U=0, E=0)
+2026/12/13 20:01:25 - job_principal - Finished job entry [Cerrar control] (result=[true])
+2026/12/13 20:01:25 - job_principal - Finished job entry [Publicar y validar] (result=[true])
+2026/12/13 20:01:25 - job_principal - Finished job entry [Extraer fuentes externas] (result=[true])
+2026/12/13 20:01:25 - job_principal - Finished job entry [Extraer OLTP] (result=[true])
+2026/12/13 20:01:25 - job_principal - Finished job entry [Iniciar control] (result=[true])
+2026/12/13 20:01:25 - job_principal - Job execution finished
+2026/12/13 20:01:25 - Kitchen - Finished!
+2026/12/13 20:01:25 - Kitchen - Start=2026/12/13 19:56:53.264, Stop=2026/12/13 20:01:25.539
+2026/12/13 20:01:25 - Kitchen - Processing ended after 4 minutes and 32 seconds (272 seconds total).
+Exit code 0 en 280 segundos
