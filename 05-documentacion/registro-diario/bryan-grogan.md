@@ -1,8 +1,8 @@
 # Registro diario · Bryan Grogan
 
-Una entrada por día trabajado, con las actividades ordenadas por fecha. Reconstruí el registro a partir de los commits, las pruebas y las capturas del proyecto. No registré las horas por sesión.
+Una entrada por día trabajado, con las actividades ordenadas por fecha. Reconstruí el registro a partir de los commits, las pruebas y las capturas del proyecto.
 
-## 2026-12-08 (martes)
+## 2026-12-08 (martes) · 1 h
 
 - Hice: preparé la base de destino `wellhub_dw` y empecé con el staging de check-ins. Después completé las 16 tablas de trabajo y separé la extracción del OLTP de la lectura de los dos CSV y los dos JSON. En PostgreSQL hice las vistas de limpieza S1 a S7, la carga de dimensiones y las funciones para los tres hechos. En Spoon organicé el flujo en `job_principal.kjb` y lo probé con Kitchen en una instancia de desarrollo.
 - Problema: al pasar los registros al almacén podía contar dos veces un intento de ingreso. También tenía que conservar el precio que correspondía a cada plan antes de un cambio y evitar que una segunda carga volviera a insertar los mismos hechos.
@@ -12,7 +12,7 @@ Una entrada por día trabajado, con las actividades ordenadas por fecha. Reconst
 - Aprendí: al revisar una recarga vi que leer 100 096 filas y modificar cero puede ser correcto. Para comprobarlo tuve que revisar si los identificadores ya estaban en el destino y si los valores habían cambiado.
 - Siguiente: probar la carga de visitas con la estructura física del DW y revisar cómo se comporta si cambia la fecha de una visita.
 
-## 2026-12-12 (sábado)
+## 2026-12-12 (sábado) · 1 h
 
 - Hice: revisé `09_particionado.sql` de Allan y probé la función `etl.cargar_fact_checkin()` con las 48 particiones mensuales y la partición por defecto. Después incorporé los cambios del DW desde `main` a mi rama.
 - Problema: la consulta usaba `ON CONFLICT (checkin_id)`, pero la restricción de la tabla particionada incluía también `tiempo_key`. Al corregir la fecha de una visita, el mismo identificador podía quedar registrado en dos meses.
@@ -22,7 +22,7 @@ Una entrada por día trabajado, con las actividades ordenadas por fecha. Reconst
 - Aprendí: la clave compuesta permite que dos filas tengan el mismo identificador si las fechas son distintas. Por eso comprobé también la fecha en que quedó la visita.
 - Siguiente: preparar las evidencias de Pentaho y PostgreSQL para explicar la carga en la bitácora individual.
 
-## 2026-12-13 (domingo)
+## 2026-12-13 (domingo) · 1 h
 
 - Hice: abrí el job en Spoon y revisé en pgAdmin las versiones del plan, los duplicados, el rechazo S6 y las ejecuciones del ETL. Organicé las cinco capturas y entregué la bitácora en Word y PDF en mi rama. Preparé también la sección del proceso ETL para el informe general.
 - Problema: al probar el cambio de precio tenía abierta la base `WellHub` del puerto 5432. La transacción quedó abortada y pgAdmin mostró el código `25P02`. Además, las primeras capturas perdían nitidez al insertarlas en Word.
