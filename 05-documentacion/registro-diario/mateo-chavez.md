@@ -2,7 +2,7 @@
 
 Una entrada por día trabajado, la más reciente al final.
 
-## 2026-12-10 (jueves)
+## 2026-12-10 (jueves) · 1 h
 
 **Revisión y preparación de los datos**
 
@@ -12,7 +12,7 @@ Una entrada por día trabajado, la más reciente al final.
   ubicaciones, actividades, feriados y tipos de cambio.
 - Commit: `42eaac2` "OLTP Implementada"
 
-## 2026-12-11 (viernes)
+## 2026-12-11 (viernes) · 1 h
 
 **Calidad, seguridad e historial**
 
@@ -23,7 +23,7 @@ Una entrada por día trabajado, la más reciente al final.
   y estados anteriores.
 - Commit: `42eaac2` "OLTP Implementada"
 
-## 2026-12-13 (domingo)
+## 2026-12-13 (domingo) · 1 h
 
 **Integración y documentación**
 
