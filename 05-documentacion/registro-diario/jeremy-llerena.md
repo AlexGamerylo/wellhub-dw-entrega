@@ -2,14 +2,14 @@
 
 Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, la más reciente al final.
 
-## 2026-12-06 (domingo) · 45 min
+## 2026-12-06 (domingo)
 
 - Hice: revisé el enunciado y repartí el proyecto entre los cuatro según lo visto en Base de
   Datos I y II. Preparé el plan y el repositorio de trabajo, y definí que la entrega vaya en otro
   repositorio, solo con el resultado.
 - Siguiente: subir la estructura para que cada uno empiece su parte.
 
-## 2026-12-07 (lunes) · 35 min
+## 2026-12-07 (lunes)
 
 - Problema: había tomado como base el proyecto de Base de Datos I, y el enunciado pedía el del
   Parcial 1 de Base de Datos II (Wellhub).
@@ -17,7 +17,7 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Commit: `1168ccb` "estructura inicial del proyecto, plan y contrato de datos"
 - Siguiente: empezar la app.
 
-## 2026-12-10 (jueves) · 50 min
+## 2026-12-10 (jueves)
 
 **Esqueleto y diseño**
 
@@ -105,14 +105,14 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Commit: `788dd48` "agrega script ejecutar_todo y actualiza readme de la app"
 - Siguiente: completar la bitácora.
 
-## 2026-12-11 (viernes) · 30 min
+## 2026-12-11 (viernes)
 
 - Hice: repasé cada etapa de la app y completé este registro.
 - Captura: pendiente (van en `05-documentacion/capturas/jeremy/`)
 - Siguiente: tomar las capturas y hacer la prueba completa cuando estén en `main` las partes de
   Mateo, Allan y Bryan.
 
-## 2026-12-13 (domingo) · 1 h
+## 2026-12-13 (domingo)
 
 **Revisión e integración**
 
