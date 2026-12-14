@@ -12,7 +12,7 @@ Una entrada por día trabajado, con las actividades ordenadas por fecha. Reconst
 - Aprendí: al revisar una recarga vi que leer 100 096 filas y modificar cero puede ser correcto. Para comprobarlo tuve que revisar si los identificadores ya estaban en el destino y si los valores habían cambiado.
 - Siguiente: probar la carga de visitas con la estructura física del DW y revisar cómo se comporta si cambia la fecha de una visita.
 
-## 2026-12-12 (sábado)
+## 2026-12-12 (sábado) · 1 h
 
 - Hice: revisé `09_particionado.sql` de Allan y probé la función `etl.cargar_fact_checkin()` con las 48 particiones mensuales y la partición por defecto. Después incorporé los cambios del DW desde `main` a mi rama.
 - Problema: la consulta usaba `ON CONFLICT (checkin_id)`, pero la restricción de la tabla particionada incluía también `tiempo_key`. Al corregir la fecha de una visita, el mismo identificador podía quedar registrado en dos meses.
