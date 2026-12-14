@@ -112,16 +112,18 @@ Formato y reglas en `docs/06_guia_bitacora.md`. Una entrada por día trabajado, 
 - Siguiente: tomar las capturas y hacer la prueba completa cuando estén en `main` las partes de
   Mateo, Allan y Bryan.
 
-## 2026-12-13 (domingo)
+## 2026-12-12 (sábado)
 
-**Revisión e integración**
+**Revisión del data warehouse**
 
-- Hice: revisé los pull request de Allan, Bryan y Mateo antes de que entraran a `main`. Corrí los
-  scripts de Allan desde cero en una base aparte para ver que funcionen.
+- Hice: revisé el pull request de Allan antes de que entrara a `main`. Corrí sus scripts desde
+  cero en una base aparte para ver que funcionen.
 - Problema: el `09_particionado.sql` de Allan cambia la unicidad de `fact_checkin` a
   `(checkin_id, tiempo_key)` y la carga de Bryan usaba `ON CONFLICT (checkin_id)`.
 - Solución: se lo avisé a Bryan y lo corrigió antes de unir su rama.
 - Commit: `9893dd5` "corrige la recarga de check-ins al cambiar de partición" (de Bryan)
+
+## 2026-12-13 (domingo)
 
 **Prueba completa**
 
